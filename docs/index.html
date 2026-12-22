@@ -1,405 +1,534 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#0a0d12">
-<title>ArabWatch — لوحة الرصد العربية</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>📡</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArabWatch | القنوات العربية والأخبار في صفحة واحدة</title>
+<meta name="description" content="29 قناة عربية تبث على YouTube، تعرض منها حتى 9 معا، ومعها آخر الأخبار والطقس في الكويت وأسعار العملات.">
+<meta name="theme-color" content="#1b0d1d">
+<link rel="canonical" href="https://siteq8.github.io/ArabWatch/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ArabWatch">
+<meta property="og:description" content="القنوات العربية المباشرة وآخر الأخبار والطقس وأسعار العملات في صفحة واحدة.">
+<meta property="og:url" content="https://siteq8.github.io/ArabWatch/">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0d12;--p1:#0f1219;--p2:#141821;--p3:#1a1f2e;--p4:#212840;--bd:#1e2536;--bd2:#2a3248;
---blue:#3b82f6;--blue2:#60a5fa;--green:#10b981;--red:#ef4444;--amber:#f59e0b;--purple:#a78bfa;--cyan:#22d3ee;--pink:#f472b6;--emerald:#34d399;
---tx:#e2e8f0;--t2:#94a3b8;--t3:#64748b;--t4:#475569;
---f:'Tajawal',sans-serif;--mono:'IBM Plex Mono',monospace}
-html,body{font-family:var(--f);background:var(--bg);color:var(--tx);height:100%;overflow:hidden;font-size:14px}
-::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-arabic-400.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-arabic-600.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-latin-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
 
-/* ═══ HEADER ═══ */
-.hdr{height:44px;background:var(--p1);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:relative;z-index:200}
-.hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.25}
-.brand{display:flex;align-items:center;gap:8px}
-.brand-logo{font-size:1.2rem}
-.brand h1{font-weight:900;font-size:1rem;background:linear-gradient(135deg,#fff,var(--blue2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.live-b{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:3px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);font-size:.5rem;color:var(--red);font-weight:700;font-family:var(--mono);letter-spacing:1.5px}
-.live-b::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
-.hdr-r{display:flex;align-items:center;gap:8px}
-.hdr-clock{font-family:var(--mono);font-size:.65rem;color:var(--t2);padding:3px 8px;background:var(--p2);border-radius:3px;border:1px solid var(--bd);direction:ltr}
-.hdr-link{font-size:.55rem;color:var(--t3);text-decoration:none;padding:3px 8px;border-radius:3px;border:1px solid var(--bd)}
-.hdr-link:hover{color:var(--blue);border-color:var(--blue)}
-
-/* ═══ TICKER ═══ */
-.ticker{height:28px;background:var(--p1);border-bottom:1px solid var(--bd);display:flex;align-items:center;overflow:hidden}
-.ticker-label{padding:0 10px;font-size:.55rem;font-weight:800;color:#fff;background:var(--red);height:100%;display:flex;align-items:center;gap:3px;white-space:nowrap;flex-shrink:0;letter-spacing:.5px}
-.ticker-label::before{content:'';width:5px;height:5px;border-radius:50%;background:#fff;animation:blink 1s infinite}
-.ticker-scroll{flex:1;overflow:hidden;position:relative}
-.ticker-track{display:flex;animation:scroll 90s linear infinite;white-space:nowrap}
-@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.ticker-item{padding:0 24px;font-size:.62rem;color:var(--t2);display:flex;align-items:center;gap:6px;flex-shrink:0}
-.ticker-item b{color:var(--tx);font-weight:600}
-.ticker-dot{width:3px;height:3px;border-radius:50%;background:var(--t3);flex-shrink:0}
-
-/* ═══ LAYOUT ═══ */
-.dash{display:grid;grid-template-columns:240px 1fr 300px;grid-template-rows:1fr;height:calc(100vh - 44px - 28px - 22px);overflow:hidden}
-
-/* ═══ LEFT PANEL - News ═══ */
-.left{background:var(--p1);border-left:1px solid var(--bd);overflow-y:auto;display:flex;flex-direction:column}
-.panel-t{padding:8px 12px;font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--p1);z-index:5}
-.panel-t .badge{font-size:.5rem;padding:1px 6px;border-radius:3px;background:var(--blue);color:#fff;font-weight:600}
-.feed{flex:1;overflow-y:auto}
-.feed-item{padding:10px 12px;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .1s}
-.feed-item:hover{background:var(--p2)}
-.feed-src{font-size:.5rem;color:var(--t3);display:flex;align-items:center;gap:4px;margin-bottom:3px}
-.feed-src .src-dot{width:4px;height:4px;border-radius:50%}
-.feed-title{font-size:.72rem;font-weight:600;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.feed-meta{font-size:.5rem;color:var(--t3);margin-top:4px;display:flex;gap:8px}
-
-/* ═══ CENTER - Main Content ═══ */
-.center{display:flex;flex-direction:column;overflow:hidden}
-.tab-bar{display:flex;background:var(--p1);border-bottom:1px solid var(--bd)}
-.tab{padding:8px 16px;font-size:.65rem;font-weight:600;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;transition:all .1s}
-.tab:hover{color:var(--t2)}
-.tab.on{color:var(--blue);border-color:var(--blue)}
-.center-body{flex:1;overflow:hidden;position:relative}
-.center-panel{display:none;height:100%;overflow:auto}
-.center-panel.on{display:flex;flex-direction:column}
-
-/* TV Grid */
-.tv-toolbar{padding:6px 10px;display:flex;align-items:center;gap:5px;background:var(--p1);border-bottom:1px solid var(--bd)}
-.tv-gb{width:26px;height:24px;border-radius:4px;background:var(--p2);border:1px solid var(--bd);color:var(--t2);font-size:.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600}
-.tv-gb:hover{border-color:var(--blue)}.tv-gb.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.tv-cf{padding:3px 10px;border-radius:12px;background:var(--p2);border:1px solid var(--bd);color:var(--t2);font-size:.55rem;cursor:pointer;font-family:var(--f);font-weight:600;white-space:nowrap}
-.tv-cf:hover{border-color:var(--blue)}.tv-cf.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.tv-sep{width:1px;height:18px;background:var(--bd);margin:0 3px}
-.vg{flex:1;display:grid;gap:1px;background:var(--bd);overflow:hidden}
-.vg.g1{grid-template-columns:1fr}.vg.g2{grid-template-columns:1fr 1fr}.vg.g4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.vg.g6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}.vg.g9{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
-.vc{position:relative;background:var(--bg);overflow:hidden;min-height:0}
-.vc iframe{width:100%;height:100%;border:none}
-.vc-lb{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.9));padding:8px 10px 5px;pointer-events:none}
-.vc-nm{font-size:.62rem;font-weight:700;color:#fff}.vc-lv{font-size:.42rem;color:var(--red);font-family:var(--mono);float:left;display:flex;align-items:center;gap:3px}
-.vc-lv::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
-.vc-empty{display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:.7rem;flex-direction:column;gap:6px;height:100%;background:var(--p1)}
-
-/* Map */
-.map-wrap{height:100%;position:relative}
-.map-wrap iframe{width:100%;height:100%;border:none}
-
-/* ═══ RIGHT PANEL ═══ */
-.right{background:var(--p1);border-right:1px solid var(--bd);overflow-y:auto;display:flex;flex-direction:column}
-
-/* Widgets */
-.widget{border-bottom:1px solid var(--bd);padding:10px 12px}
-.widget-t{font-size:.55rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:5px}
-.widget-t::after{content:'';flex:1;height:1px;background:var(--bd)}
-
-/* Weather */
-.wx-row{display:flex;align-items:center;justify-content:space-between}
-.wx-temp{font-size:1.8rem;font-weight:800;color:var(--tx);font-family:var(--mono);direction:ltr}
-.wx-icon{font-size:2rem}
-.wx-detail{display:flex;gap:12px;margin-top:6px}
-.wx-d{font-size:.55rem;color:var(--t2)}
-.wx-d b{color:var(--tx)}
-
-/* Currency */
-.cur-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd)}
-.cur-row:last-child{border:none}
-.cur-name{font-size:.65rem;font-weight:600;display:flex;align-items:center;gap:5px}
-.cur-val{font-size:.65rem;font-weight:600;font-family:var(--mono);direction:ltr}
-.cur-chg{font-size:.5rem;font-family:var(--mono);padding:1px 4px;border-radius:2px}
-.cur-up{color:var(--green);background:rgba(16,185,129,.1)}.cur-dn{color:var(--red);background:rgba(239,68,68,.1)}
-
-/* Clock widgets */
-.clocks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.clock-w{background:var(--p2);border-radius:6px;padding:8px;text-align:center;border:1px solid var(--bd)}
-.clock-city{font-size:.5rem;color:var(--t3);font-weight:600}
-.clock-time{font-size:.85rem;font-weight:700;font-family:var(--mono);direction:ltr;margin-top:2px;color:var(--tx)}
-
-/* Social/Trends */
-.trend-item{padding:6px 0;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px}
-.trend-item:last-child{border:none}
-.trend-rank{font-size:.55rem;color:var(--t3);font-weight:700;width:16px;font-family:var(--mono)}
-.trend-text{font-size:.65rem;font-weight:600;flex:1}
-.trend-count{font-size:.5rem;color:var(--t3);font-family:var(--mono)}
-
-/* ═══ STATUS BAR ═══ */
-.sbar{height:22px;background:var(--p1);border-top:1px solid var(--bd);display:flex;align-items:center;padding:0 12px;gap:14px;font-size:.48rem;color:var(--t3);font-family:var(--mono)}
-.sbar-dot{width:5px;height:5px;border-radius:50%;background:var(--green)}
-.sbar-i{display:flex;align-items:center;gap:3px}
-
-/* ═══ MOBILE ═══ */
-@media(max-width:1024px){
-.dash{grid-template-columns:1fr;grid-template-rows:1fr}
-.left,.right{display:none}
+:root {
+  --base: #1b0d1d; --well: #110712; --panel: #28142b; --set: #3a1a3d; --line: #47294a;
+  --ink: #faf3f9; --soft: #cbb7cc; --amber: #ffb84c; --on: #24102a;
+  --gut: clamp(16px, 4vw, 40px);
 }
+* { box-sizing: border-box; margin: 0; }
+html { scrollbar-color: var(--line) var(--base); }
+body { background: var(--base); color: var(--ink); font: 400 1rem/1.85 'Alexandria', 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-weight: 600; line-height: 1.4; text-wrap: balance; }
+h2 { font-size: 1.25rem; }
+ul { list-style: none; padding: 0; }
+a { color: var(--ink); text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+a:hover { color: var(--amber); text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1360px; margin-inline: auto; padding-inline: var(--gut); }
+
+/* the head of the page */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.1875rem; text-decoration: none; }
+.brand:hover { color: var(--ink); }
+.brand img { border-radius: 9px; }
+.top nav { display: flex; gap: 4px 24px; }
+.top nav :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.top nav :is(a, button):hover { color: var(--amber); }
+.hail { padding-block: 28px 22px; }
+.hail h1 { font-size: clamp(1.75rem, 3.4vw, 2.625rem); }
+.hail p { margin-top: 6px; color: var(--soft); max-width: 75ch; }
+
+/* the screens and the guide beside them */
+.tv { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; }
+.screens { position: relative; display: grid; gap: 4px; background: var(--well); border-radius: 10px; overflow: hidden; }
+.screens[data-n='2'], .screens[data-n='4'] { grid-template-columns: 1fr 1fr; }
+.screens[data-n='6'], .screens[data-n='9'] { grid-template-columns: repeat(3, 1fr); }
+.cell { min-width: 0; background: var(--well); }
+.pic { aspect-ratio: 16 / 9; background: var(--set); display: grid; place-items: center; }
+.pic iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--well); }
+.still { padding: 12px; text-align: center; font-weight: 600; line-height: 1.5; font-size: clamp(1rem, 2.4vw, 1.375rem); }
+.screens[data-n='1'] .still { font-size: clamp(1.5rem, 5vw, 3.25rem); padding-bottom: 14%; }
+.screens:not([data-n='1']) .pic { align-items: start; }
+.empty { color: var(--soft); font-weight: 400; font-size: .9375rem; }
+.cap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 14px; background: var(--panel); font-size: .875rem; color: var(--soft); }
+.cap b { color: var(--ink); font-weight: 600; margin-inline-end: 10px; }
+.cap span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap a { flex: none; color: var(--soft); }
+.cap a:hover { color: var(--amber); }
+.power { position: absolute; inset: 0; margin: auto; width: fit-content; height: 56px; display: inline-flex; align-items: center; gap: 12px; padding: 0 28px; border-radius: 10px; background: var(--amber); color: var(--on); font-weight: 600; font-size: 1.125rem; }
+.power:hover { background: var(--ink); }
+.screens[data-n='1'] .power { transform: translateY(18%); }
+.set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 14px; }
+.count { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.count div { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.count button { width: 46px; height: 44px; font-weight: 600; }
+.count button + button { border-inline-start: 1px solid var(--line); }
+.count button:hover { background: var(--panel); }
+.count button[aria-pressed='true'] { background: var(--amber); color: var(--on); }
+.count button:focus-visible { outline-offset: -4px; outline-color: var(--ink); }
+.set .hint { color: var(--soft); font-size: .9375rem; }
+.off { margin-inline-start: auto; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.off:hover { color: var(--amber); }
+
+.guide { position: relative; min-height: 460px; background: var(--panel); border-radius: 10px; overflow: hidden; }
+.guide > div { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.guide h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 18px 6px; }
+.guide h2 span { font-size: .875rem; font-weight: 400; color: var(--soft); }
+.groups { display: flex; flex-wrap: wrap; gap: 0 16px; padding: 0 18px 10px; border-bottom: 1px solid var(--line); }
+.groups button { min-height: 38px; color: var(--soft); border-bottom: 2px solid transparent; font-size: .9375rem; }
+.groups button:hover { color: var(--ink); }
+.groups button[aria-pressed='true'] { color: var(--amber); border-color: var(--amber); }
+.list { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.list h3 { padding: 16px 18px 4px; font-size: .9375rem; font-weight: 600; color: var(--soft); }
+.list button { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 18px; text-align: start; line-height: 1.6; }
+.list button:hover { background: var(--set); }
+.list button:focus-visible { outline-offset: -3px; }
+.list small { font-size: .875rem; color: var(--soft); }
+.list button[aria-pressed='true'] { background: var(--set); font-weight: 600; }
+.list button[aria-pressed='true'] small { color: var(--amber); font-weight: 400; }
+
+/* the news, and beside it what changes during the day */
+.day { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px 56px; margin-top: 56px; align-items: start; }
+.bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.bar button, .rest { min-height: 44px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.bar button:hover, .rest:hover { color: var(--amber); text-decoration-color: currentColor; }
+.bar button[disabled] { color: var(--soft); text-decoration: none; cursor: default; }
+.items { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.items li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.items a { display: block; text-decoration: none; line-height: 1.75; }
+.items small { display: block; margin-top: 4px; color: var(--soft); font-size: .875rem; }
+.say { padding: 18px 0; color: var(--soft); max-width: 60ch; }
+.rest { margin-top: 12px; }
+.side { display: grid; gap: 36px; }
+.side h2 { padding: 8px 0 20px; border-bottom: 1px solid var(--line); }
+.now { display: flex; align-items: baseline; gap: 14px; padding-top: 12px; }
+.now b { font-size: 2.5rem; line-height: 1.3; font-weight: 600; }
+.rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.rows dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.note { margin-top: 10px; font-size: .875rem; color: var(--soft); }
+.clocks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px 24px; padding-top: 14px; border-top: 1px solid var(--line); }
+.clocks dt { color: var(--soft); }
+.clocks dd { font-size: 1.375rem; line-height: 1.5; font-weight: 600; font-variant-numeric: tabular-nums; width: fit-content; }
+
+/* the map and the sources */
+.plain { margin-top: 64px; }
+.plain > h2 { margin-bottom: 12px; }
+.plain > p { color: var(--soft); max-width: 68ch; }
+.map { margin-top: 16px; }
+.map iframe { display: block; width: 100%; height: min(70svh, 560px); border: 0; border-radius: 10px; background: var(--panel); }
+.map button { min-height: 48px; padding: 0 24px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--amber); color: var(--amber); font-weight: 600; }
+.map button:hover { background: var(--amber); color: var(--on); }
+.from { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; border-top: 1px solid var(--line); }
+.from div { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.from dt { color: var(--soft); }
+.papers { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 8px; }
+.papers a { display: inline-flex; align-items: center; min-height: 40px; }
+.foot { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 24px 36px; color: var(--soft); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.foot nav { display: flex; gap: 24px; }
+
+@media (max-width: 1080px) {
+  .tv, .day { grid-template-columns: minmax(0, 1fr); }
+  .guide { min-height: 0; }
+  .guide > div { position: static; }
+  .list { overflow: visible; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  .list h3 { grid-column: 1 / -1; }
+  .side { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .clocks { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 720px) {
+  .hail { padding-block: 22px 18px; }
+  .items, .from { grid-template-columns: minmax(0, 1fr); }
+  .screens { margin-inline: calc(var(--gut) * -1); border-radius: 0; }
+  .screens[data-n='2'] { grid-template-columns: 1fr; }
+  .screens[data-n='6'], .screens[data-n='9'] { grid-template-columns: 1fr 1fr; }
+  .screens:not([data-n='1'], [data-n='2']) .cap span b { margin: 0; }
+  .screens:not([data-n='1'], [data-n='2']) .cap :is(i, a), .screens:not(.on, [data-n='1'], [data-n='2']) .cap { display: none; }
+  .list { grid-template-columns: 1fr 1fr; }
+  .list button { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 0; }
+  .count > span { font-size: .9375rem; }
+  .off { margin-inline-start: 0; }
+  .day, .plain { margin-top: 48px; }
+}
+@media (max-width: 420px) {
+  .top nav { gap: 4px 16px; font-size: .9375rem; white-space: nowrap; }
+  .brand { font-size: 1.0625rem; gap: 9px; }
+  .brand img { width: 34px; height: 34px; }
+  .clocks { gap: 16px 12px; }
+  .clocks dd { font-size: 1.25rem; }
+}
+@media (max-width: 370px) { .top nav a[href*='github'] { display: none; } }
 </style>
+<meta property="og:image" content="https://siteq8.github.io/ArabWatch/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="about/mark.svg" width="40" height="40" alt=""><span>ArabWatch</span></a>
+    <nav aria-label="روابط">
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الموقع</span><span data-l="en" lang="en">About</span></a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+      <a href="https://github.com/SiteQ8/ArabWatch">GitHub</a>
+    </nav>
+  </div>
+</header>
 
-<!-- HEADER -->
-<div class="hdr">
-<div class="brand"><span class="brand-logo">📡</span><h1>ArabWatch</h1><span class="live-b">LIVE</span></div>
-<div class="hdr-r">
-<div class="hdr-clock" id="clk">--:--:--</div>
-<a href="https://github.com/SiteQ8/ArabWatch" target="_blank" class="hdr-link">GitHub ↗</a>
-</div>
-</div>
+<main class="wrap">
+  <div class="hail">
+    <h1>القنوات العربية مباشرة</h1>
+    <p>اختر من الدليل ما تشاهد واعرض حتى 9 قنوات معا، وفي أسفل الصفحة آخر الأخبار والطقس وأسعار العملات.</p>
+  </div>
 
-<!-- NEWS TICKER -->
-<div class="ticker">
-<div class="ticker-label">عاجل</div>
-<div class="ticker-scroll"><div class="ticker-track" id="ticker"></div></div>
-</div>
+  <div class="tv">
+    <section aria-label="الشاشات">
+      <div class="screens" id="screens" data-n="1">
+        <button type="button" class="power" id="power"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1.500v17L17 10z" fill="currentColor"/></svg>شغل البث</button>
+      </div>
+      <div class="set">
+        <div class="count" role="group" aria-labelledby="count-h"><span id="count-h">عدد الشاشات</span><div id="count"></div></div>
+        <p class="hint">يبدأ البث بلا صوت، وزر الصوت داخل كل شاشة.</p>
+        <button type="button" class="off" id="off" hidden>أوقف البث</button>
+      </div>
+    </section>
+    <section class="guide" aria-labelledby="guide-h">
+      <div>
+        <h2 id="guide-h">دليل القنوات <span id="total"></span></h2>
+        <div class="groups" id="groups" role="group" aria-label="نوع القنوات"></div>
+        <div class="list" id="list"></div>
+      </div>
+    </section>
+  </div>
 
-<!-- MAIN DASHBOARD -->
-<div class="dash">
+  <div class="day">
+    <section class="news" aria-labelledby="news-h">
+      <div class="bar"><h2 id="news-h">آخر الأخبار</h2><button type="button" id="again">حدث الأخبار</button></div>
+      <p class="say" id="news-say" role="status">تصل الأخبار بعد لحظات</p>
+      <ul class="items" id="items"></ul>
+      <button type="button" class="rest" id="more" hidden>بقية الأخبار</button>
+    </section>
+    <div class="side">
+      <section class="weather" aria-labelledby="wx-h">
+        <h2 id="wx-h">الطقس في الكويت</h2>
+        <p class="say" id="wx-say">تصل القراءة بعد لحظات</p>
+        <div id="wx" hidden>
+          <p class="now"><b id="wx-t" dir="ltr"></b><span id="wx-d"></span></p>
+          <dl class="rows"><div><dt>الرطوبة</dt><dd id="wx-h2o"></dd></div><div><dt>الرياح</dt><dd id="wx-w"></dd></div></dl>
+        </div>
+      </section>
+      <section class="rates" aria-labelledby="fx-h">
+        <h2 id="fx-h">الدينار الكويتي يساوي</h2>
+        <p class="say" id="fx-say">تصل الأسعار بعد لحظات</p>
+        <dl class="rows" id="fx"></dl>
+        <p class="note" id="fx-date" hidden></p>
+      </section>
+    </div>
+  </div>
 
-<!-- LEFT: NEWS FEED -->
-<div class="left">
-<div class="panel-t">📰 آخر الأخبار <span class="badge" id="feed-count">0</span></div>
-<div class="feed" id="feed"></div>
-</div>
+  <section class="plain" aria-labelledby="ck-h">
+    <h2 id="ck-h">الساعة الآن</h2>
+    <dl class="clocks" id="ck"></dl>
+  </section>
 
-<!-- CENTER: TV + MAP -->
-<div class="center">
-<div class="tab-bar">
-<div class="tab on" onclick="showTab('tv',this)">📺 البث المباشر</div>
-<div class="tab" onclick="showTab('map',this)">🗺️ الخريطة</div>
-<div class="tab" onclick="showTab('rss',this)">📡 مصادر RSS</div>
-</div>
-<div class="center-body">
-<!-- TV -->
-<div class="center-panel on" id="pan-tv">
-<div class="tv-toolbar">
-<button class="tv-gb on" onclick="gSet(1)" id="tg1">1</button>
-<button class="tv-gb" onclick="gSet(2)" id="tg2">2</button>
-<button class="tv-gb" onclick="gSet(4)" id="tg4">4</button>
-<button class="tv-gb" onclick="gSet(6)" id="tg6">6</button>
-<button class="tv-gb" onclick="gSet(9)" id="tg9">9</button>
-<div class="tv-sep"></div>
-<button class="tv-cf on" onclick="fCat('all',this)">الكل</button>
-<button class="tv-cf" onclick="fCat('أخبار',this)">📰 أخبار</button>
-<button class="tv-cf" onclick="fCat('الكويت',this)">🇰🇼 الكويت</button>
-<button class="tv-cf" onclick="fCat('السعودية',this)">🇸🇦 السعودية</button>
-<button class="tv-cf" onclick="fCat('الإمارات',this)">🇦🇪 الإمارات</button>
-<button class="tv-cf" onclick="fCat('خليجي',this)">🌊 خليجي</button>
-<button class="tv-cf" onclick="fCat('مصر',this)">🇪🇬 مصر</button>
-<button class="tv-cf" onclick="fCat('رياضة',this)">⚽ رياضة</button>
-</div>
-<div class="vg g1" id="vg"></div>
-</div>
-<!-- MAP -->
-<div class="center-panel" id="pan-map">
-<div class="map-wrap"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14000000!2d45!3d25!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4v1&z=4" loading="lazy" allowfullscreen></iframe></div>
-</div>
-<!-- RSS -->
-<div class="center-panel" id="pan-rss">
-<div style="padding:20px">
-<div style="font-size:.8rem;font-weight:700;margin-bottom:12px;color:var(--blue)">📡 مصادر البيانات</div>
-<div id="rss-list"></div>
-</div>
-</div>
-</div>
-</div>
+  <section class="plain" aria-labelledby="map-h">
+    <h2 id="map-h">خريطة المنطقة</h2>
+    <p>خريطة من Google، ولا يتصل بها الموقع حتى تفتحها.</p>
+    <div class="map" id="map"><button type="button" id="map-go">افتح الخريطة</button></div>
+  </section>
 
-<!-- RIGHT: WIDGETS -->
-<div class="right">
-<!-- Weather -->
-<div class="widget">
-<div class="widget-t">🌤 الطقس — الكويت</div>
-<div class="wx-row"><div><div class="wx-temp" id="wx-temp">--°</div><div style="font-size:.6rem;color:var(--t2)" id="wx-desc">جاري التحميل...</div></div><div class="wx-icon" id="wx-icon">☀️</div></div>
-<div class="wx-detail"><div class="wx-d">رطوبة: <b id="wx-hum">--%</b></div><div class="wx-d">رياح: <b id="wx-wind">-- كم/س</b></div></div>
-</div>
-<!-- Currencies -->
-<div class="widget">
-<div class="widget-t">💱 العملات (مقابل الدينار الكويتي)</div>
-<div id="cur-list"></div>
-</div>
-<!-- Oil -->
-<div class="widget">
-<div class="widget-t">🛢️ أسعار النفط</div>
-<div id="oil-list"></div>
-</div>
-<!-- World Clocks -->
-<div class="widget">
-<div class="widget-t">🕐 الأوقات العالمية</div>
-<div class="clocks" id="clocks"></div>
-</div>
-<!-- Trending -->
-<div class="widget">
-<div class="widget-t">🔥 الأكثر تداولاً</div>
-<div id="trends"></div>
-</div>
-<!-- Channel List -->
-<div class="widget">
-<div class="widget-t">📺 القنوات المتاحة</div>
-<div id="ch-list" style="max-height:200px;overflow-y:auto"></div>
-</div>
-</div>
-</div>
+  <section class="plain" aria-labelledby="from-h">
+    <h2 id="from-h">من أين تأتي البيانات</h2>
+    <dl class="from">
+      <div><dt>البث</dt><dd><a href="https://www.youtube.com/">YouTube</a>، ويظهر هنا كما نشر هناك</dd></div>
+      <div><dt>الأخبار</dt><dd id="from-news"></dd></div>
+      <div><dt>الطقس</dt><dd><a href="https://open-meteo.com/">Open-Meteo</a></dd></div>
+      <div><dt>العملات</dt><dd><a href="https://www.exchangerate-api.com">ExchangeRate-API</a></dd></div>
+    </dl>
+  </section>
 
-<!-- STATUS BAR -->
-<div class="sbar">
-<div class="sbar-i"><span class="sbar-dot"></span> متصل</div>
-<div class="sbar-i" id="s-ch">38 قناة</div>
-<div class="sbar-i" id="s-feeds">جاري تحميل الأخبار...</div>
-<div style="flex:1"></div>
-<div class="sbar-i">ArabWatch v1.0 — Ali AlEnezi · @SiteQ8</div>
-</div>
+  <section class="plain" aria-labelledby="papers-h">
+    <h2 id="papers-h">صحف ومواقع أخرى</h2>
+    <ul class="papers" id="papers"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>ArabWatch من عمل <a href="https://3li.info">علي العنزي</a></p>
+    <nav aria-label="روابط أخرى"><a href="https://github.com/SiteQ8/ArabWatch/blob/main/docs/index.html">شيفرة الصفحة</a><a href="https://github.com/SiteQ8">كل الأدوات</a></nav>
+  </div>
+</footer>
 
 <script>
-// ═══ CHANNELS ═══
-var CH=[
-{n:'الجزيرة',y:'pHjmSblYX1A',c:'أخبار',f:'🇶🇦',cl:'#d4a017'},
-{n:'العربية',y:'1Rx_p3-G7ak',c:'أخبار',f:'🇸🇦',cl:'#c0392b'},
-{n:'الحدث',y:'BN1Gc9xJoLU',c:'أخبار',f:'🇸🇦',cl:'#e74c3c'},
-{n:'سكاي نيوز عربية',y:'skv1D3_hKMg',c:'أخبار',f:'🇦🇪',cl:'#2563eb'},
-{n:'BBC عربي',y:'hLsJCluzJrs',c:'أخبار',f:'🇬🇧',cl:'#9333ea'},
-{n:'فرنسا 24',y:'UBzzXGbGO3I',c:'أخبار',f:'🇫🇷',cl:'#0284c7'},
-{n:'DW عربي',y:'wMcSsOkqYZ8',c:'أخبار',f:'🇩🇪',cl:'#0891b2'},
-{n:'RT عربي',y:'P0YiAZpBGOQ',c:'أخبار',f:'🇷🇺',cl:'#16a34a'},
-{n:'TRT عربي',y:'CV6FVB9jk1I',c:'أخبار',f:'🇹🇷',cl:'#ea580c'},
-{n:'الجزيرة مباشر',y:'EwuIptsmUTI',c:'أخبار',f:'🇶🇦',cl:'#ca8a04'},
-{n:'تلفزيون الكويت',y:'b3XwOlbEVBU',c:'الكويت',f:'🇰🇼',cl:'#007a3d'},
-{n:'الكويت الرياضية',y:'LcC9x_6DgNY',c:'الكويت',f:'🇰🇼',cl:'#007a3d'},
-{n:'مجلس الأمة',y:'WyI2O41jjIA',c:'الكويت',f:'🇰🇼',cl:'#007a3d'},
-{n:'القناة السعودية',y:'ByMbFHkVqRc',c:'السعودية',f:'🇸🇦',cl:'#006c35'},
-{n:'SBC',y:'9nWzpAiS8hQ',c:'السعودية',f:'🇸🇦',cl:'#006c35'},
-{n:'الإخبارية',y:'4gJnR0lOi5g',c:'السعودية',f:'🇸🇦',cl:'#006c35'},
-{n:'روتانا خليجية',y:'LxeBuOYqJgk',c:'السعودية',f:'🇸🇦',cl:'#7c3aed'},
-{n:'أبوظبي',y:'jkkXPgEndPg',c:'الإمارات',f:'🇦🇪',cl:'#b91c1c'},
-{n:'دبي',y:'EwOSjE69OBE',c:'الإمارات',f:'🇦🇪',cl:'#1d4ed8'},
-{n:'الشارقة',y:'_qxpgKdCYQo',c:'الإمارات',f:'🇦🇪',cl:'#7e22ce'},
-{n:'قطر',y:'OPBuzqAezRA',c:'خليجي',f:'🇶🇦',cl:'#7f1d1d'},
-{n:'عُمان',y:'l6tK1TuCbMs',c:'خليجي',f:'🇴🇲',cl:'#dc2626'},
-{n:'البحرين',y:'jvyDfxLOiDY',c:'خليجي',f:'🇧🇭',cl:'#e11d48'},
-{n:'القاهرة والناس',y:'fZknLAntfKY',c:'مصر',f:'🇪🇬',cl:'#ca8a04'},
-{n:'المحور',y:'djKDMHRqGCA',c:'مصر',f:'🇪🇬',cl:'#dc2626'},
-{n:'الحياة',y:'xzqLTmBuaOk',c:'مصر',f:'🇪🇬',cl:'#0891b2'},
-{n:'beIN SPORTS',y:'NfGQ3xoBYrA',c:'رياضة',f:'⚽',cl:'#059669'},
-{n:'SSC',y:'5v-TSsVRYZ0',c:'رياضة',f:'⚽',cl:'#7c3aed'},
-{n:'أبوظبي الرياضية',y:'SzKXAIvPjxQ',c:'رياضة',f:'⚽',cl:'#b91c1c'}
+'use strict';
+// "id" is the number of the live stream on YouTube. A station that restarts its stream gets a new number, and it is changed here.
+const CHANNELS = [
+  { name: 'الجزيرة', from: 'قطر', group: 'أخبار', id: 'pHjmSblYX1A' },
+  { name: 'العربية', from: 'السعودية', group: 'أخبار', id: '1Rx_p3-G7ak' },
+  { name: 'الحدث', from: 'السعودية', group: 'أخبار', id: 'BN1Gc9xJoLU' },
+  { name: 'سكاي نيوز عربية', from: 'الإمارات', group: 'أخبار', id: 'skv1D3_hKMg' },
+  { name: 'BBC عربي', from: 'بريطانيا', group: 'أخبار', id: 'hLsJCluzJrs' },
+  { name: 'فرنسا 24', from: 'فرنسا', group: 'أخبار', id: 'UBzzXGbGO3I' },
+  { name: 'DW عربية', from: 'ألمانيا', group: 'أخبار', id: 'wMcSsOkqYZ8' },
+  { name: 'RT عربي', from: 'روسيا', group: 'أخبار', id: 'P0YiAZpBGOQ' },
+  { name: 'TRT عربي', from: 'تركيا', group: 'أخبار', id: 'CV6FVB9jk1I' },
+  { name: 'الجزيرة مباشر', from: 'قطر', group: 'أخبار', id: 'EwuIptsmUTI' },
+  { name: 'تلفزيون الكويت', from: 'الكويت', group: 'الكويت', id: 'b3XwOlbEVBU' },
+  { name: 'الكويت الرياضية', from: 'الكويت', group: 'الكويت', id: 'LcC9x_6DgNY' },
+  { name: 'مجلس الأمة', from: 'الكويت', group: 'الكويت', id: 'WyI2O41jjIA' },
+  { name: 'القناة السعودية', from: 'السعودية', group: 'السعودية', id: 'ByMbFHkVqRc' },
+  { name: 'SBC', from: 'السعودية', group: 'السعودية', id: '9nWzpAiS8hQ' },
+  { name: 'الإخبارية', from: 'السعودية', group: 'السعودية', id: '4gJnR0lOi5g' },
+  { name: 'روتانا خليجية', from: 'السعودية', group: 'السعودية', id: 'LxeBuOYqJgk' },
+  { name: 'قناة أبوظبي', from: 'الإمارات', group: 'الإمارات', id: 'jkkXPgEndPg' },
+  { name: 'تلفزيون دبي', from: 'الإمارات', group: 'الإمارات', id: 'EwOSjE69OBE' },
+  { name: 'قناة الشارقة', from: 'الإمارات', group: 'الإمارات', id: '_qxpgKdCYQo' },
+  { name: 'تلفزيون قطر', from: 'قطر', group: 'الخليج العربي', id: 'OPBuzqAezRA' },
+  { name: 'تلفزيون سلطنة عمان', from: 'عمان', group: 'الخليج العربي', id: 'l6tK1TuCbMs' },
+  { name: 'تلفزيون البحرين', from: 'البحرين', group: 'الخليج العربي', id: 'jvyDfxLOiDY' },
+  { name: 'القاهرة والناس', from: 'مصر', group: 'مصر', id: 'fZknLAntfKY' },
+  { name: 'المحور', from: 'مصر', group: 'مصر', id: 'djKDMHRqGCA' },
+  { name: 'الحياة', from: 'مصر', group: 'مصر', id: 'xzqLTmBuaOk' },
+  { name: 'beIN SPORTS', from: 'قطر', group: 'رياضة', id: 'NfGQ3xoBYrA' },
+  { name: 'SSC', from: 'السعودية', group: 'رياضة', id: '5v-TSsVRYZ0' },
+  { name: 'أبوظبي الرياضية', from: 'الإمارات', group: 'رياضة', id: 'SzKXAIvPjxQ' },
 ];
 
-// ═══ RSS FEEDS ═══
-var RSS_SOURCES=[
-{name:'الجزيرة نت',url:'https://www.aljazeera.net/rss',cat:'أخبار',color:'#d4a017'},
-{name:'العربية',url:'https://www.alarabiya.net/rss',cat:'أخبار',color:'#c0392b'},
-{name:'BBC عربي',url:'https://feeds.bbci.co.uk/arabic/rss.xml',cat:'أخبار',color:'#9333ea'},
-{name:'سكاي نيوز عربية',url:'https://www.skynewsarabia.com/rss',cat:'أخبار',color:'#2563eb'},
-{name:'فرنسا 24',url:'https://www.france24.com/ar/rss',cat:'أخبار',color:'#0284c7'},
-{name:'RT عربي',url:'https://arabic.rt.com/rss/',cat:'أخبار',color:'#16a34a'},
-{name:'الشرق الأوسط',url:'https://aawsat.com/feed',cat:'أخبار',color:'#dc2626'},
-{name:'رويترز عربي',url:'https://www.reuters.com/rss/arabic',cat:'اقتصاد',color:'#ea580c'},
-{name:'CNBC عربية',url:'https://www.cnbcarabia.com/rss',cat:'اقتصاد',color:'#0891b2'},
-{name:'الكويت نيوز',url:'https://www.kuwaittimes.com/feed/',cat:'الكويت',color:'#007a3d'},
-{name:'القبس',url:'https://www.alqabas.com/rss',cat:'الكويت',color:'#007a3d'},
-{name:'الراي',url:'https://www.alraimedia.com/rss',cat:'الكويت',color:'#007a3d'},
-{name:'عكاظ',url:'https://www.okaz.com.sa/rss',cat:'السعودية',color:'#006c35'},
-{name:'الرياض',url:'https://www.alriyadh.com/rss',cat:'السعودية',color:'#006c35'},
-{name:'الخليج',url:'https://www.alkhaleej.ae/rss',cat:'الإمارات',color:'#b91c1c'},
-{name:'الاتحاد',url:'https://www.alittihad.ae/rss',cat:'الإمارات',color:'#1d4ed8'},
-{name:'الأهرام',url:'https://www.ahram.org.eg/rss',cat:'مصر',color:'#ca8a04'},
-{name:'المصري اليوم',url:'https://www.almasryalyoum.com/rss',cat:'مصر',color:'#dc2626'}
+// The news column reads these feeds.
+const FEEDS = [
+  { name: 'الجزيرة', site: 'https://www.aljazeera.net/', feed: 'https://www.aljazeera.net/rss' },
+  { name: 'BBC عربي', site: 'https://www.bbc.com/arabic', feed: 'https://feeds.bbci.co.uk/arabic/rss.xml' },
+  { name: 'فرنسا 24', site: 'https://www.france24.com/ar/', feed: 'https://www.france24.com/ar/rss' },
 ];
 
-var gs=1,active=[0],curCat='all';
+// These open in their own sites.
+const PAPERS = [
+  ['القبس', 'https://www.alqabas.com/'], ['الراي', 'https://www.alraimedia.com/'], ['كويت تايمز', 'https://www.kuwaittimes.com/'],
+  ['العربية', 'https://www.alarabiya.net/'], ['عكاظ', 'https://www.okaz.com.sa/'], ['الرياض', 'https://www.alriyadh.com/'], ['الشرق الأوسط', 'https://aawsat.com/'],
+  ['سكاي نيوز عربية', 'https://www.skynewsarabia.com/'], ['الخليج', 'https://www.alkhaleej.ae/'], ['الاتحاد', 'https://www.alittihad.ae/'],
+  ['الأهرام', 'https://www.ahram.org.eg/'], ['المصري اليوم', 'https://www.almasryalyoum.com/'],
+  ['CNBC عربية', 'https://www.cnbcarabia.com/'], ['رويترز', 'https://www.reuters.com/'], ['RT عربي', 'https://arabic.rt.com/'],
+];
 
-// ═══ TABS ═══
-function showTab(id,btn){
-document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});
-document.querySelectorAll('.center-panel').forEach(function(p){p.classList.remove('on')});
-btn.classList.add('on');document.getElementById('pan-'+id).classList.add('on')}
+const $ = (id) => document.getElementById(id);
+// builds an element: make('a', { href }, 'text', child…). Words from other sites only ever go in as text.
+const make = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) e.setAttribute(k, v);
+  e.append(...kids.filter((k) => k !== null && k !== undefined));
+  return e;
+};
+const out = (href, text) => make('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
+const keep = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } } };
 
-// ═══ TV GRID ═══
-function gSet(n){gs=n;document.querySelectorAll('.tv-gb').forEach(function(b){b.classList.remove('on')});document.getElementById('tg'+n).classList.add('on');while(active.length>n)active.shift();rVg()}
-function fCat(cat,btn){curCat=cat;document.querySelectorAll('.tv-cf').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');active=[];var f=CH.filter(function(c){return cat==='all'||c.c===cat});for(var i=0;i<Math.min(gs,f.length);i++)active.push(CH.indexOf(f[i]));rVg()}
-function tCh(i){var p=active.indexOf(i);if(p!==-1)active.splice(p,1);else{if(active.length>=gs)active.shift();active.push(i)}rVg();rChList()}
-function rVg(){var g=document.getElementById('vg');g.className='vg g'+gs;var h='';for(var i=0;i<gs;i++){if(i<active.length){var c=CH[active[i]];h+='<div class="vc"><iframe src="https://www.youtube.com/embed/'+c.y+'?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay;encrypted-media" allowfullscreen loading="lazy"></iframe><div class="vc-lb"><span class="vc-nm">'+c.f+' '+c.n+'</span><span class="vc-lv">LIVE</span></div></div>'}else{h+='<div class="vc"><div class="vc-empty"><span style="font-size:1.5rem;opacity:.3">📡</span><span style="font-size:.55rem">اختر قناة</span></div></div>'}}g.innerHTML=h}
+/* ---------- the screens ---------- */
+let running = false;     // nothing is asked of YouTube until the visitor turns the screens on
+let group = '';
+let turn = 0;
+const slots = [];        // { ch, cell, turn }: the channel each screen shows, or null
 
-// ═══ CHANNEL LIST (right panel) ═══
-function rChList(){var h='';CH.forEach(function(c,i){var on=active.indexOf(i)!==-1;h+='<div style="display:flex;align-items:center;gap:6px;padding:4px 0;cursor:pointer;opacity:'+(on?'1':'.6')+'" onclick="tCh('+i+')"><span style="width:4px;height:4px;border-radius:50%;background:'+c.cl+'"></span><span style="font-size:.6rem;font-weight:'+(on?'700':'400')+'">'+c.f+' '+c.n+'</span>'+(on?'<span style="font-size:.42rem;color:var(--red);font-family:var(--mono)">●</span>':'')+'</div>'});document.getElementById('ch-list').innerHTML=h}
-rChList();
+const chosen = () => CHANNELS.map((_, i) => i).filter((i) => !group || CHANNELS[i].group === group);
 
-// ═══ NEWS FEED via RSS2JSON ═══
-var allNews=[];
-function loadFeeds(){
-var feeds=['https://www.aljazeera.net/rss','https://feeds.bbci.co.uk/arabic/rss.xml','https://www.france24.com/ar/rss'];
-var loaded=0;
-feeds.forEach(function(url,fi){
-var src=['الجزيرة','BBC عربي','فرنسا 24'][fi];
-var cl=['#d4a017','#9333ea','#0284c7'][fi];
-fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url)+'&count=15').then(function(r){return r.json()}).then(function(d){
-if(d.items){d.items.forEach(function(item){allNews.push({title:item.title,src:src,color:cl,time:new Date(item.pubDate),link:item.link})})}
-loaded++;if(loaded>=feeds.length)renderFeed()}).catch(function(){loaded++;if(loaded>=feeds.length)renderFeed()})});
-setTimeout(function(){if(allNews.length===0)renderFeedFallback()},5000)}
+function draw(slot) {
+  const c = slot.ch === null ? null : CHANNELS[slot.ch];
+  const pic = make('div', { class: 'pic' });
+  if (!c) pic.append(make('p', { class: 'still empty' }, 'اختر قناة من الدليل'));
+  else if (!running) pic.append(make('p', { class: 'still' }, c.name));
+  else pic.append(make('iframe', { src: `https://www.youtube.com/embed/${c.id}?autoplay=1&mute=1&rel=0&playsinline=1`, title: `بث ${c.name}`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '' }));
+  const cap = make('div', { class: 'cap' });
+  if (c) {
+    const find = out(`https://www.youtube.com/results?search_query=${encodeURIComponent(`قناة ${c.name} بث مباشر`)}`, 'ابحث عنها في YouTube');
+    cap.append(make('span', null, running ? make('b', null, c.name) : null, make('i', { style: 'font-style:normal' }, c.from)), find);
+  }
+  slot.cell.replaceChildren(pic, cap);
+}
 
-function renderFeed(){
-allNews.sort(function(a,b){return b.time-a.time});
-var h='';allNews.slice(0,40).forEach(function(n){
-var ago=Math.floor((Date.now()-n.time.getTime())/60000);var ags=ago<60?ago+' د':ago<1440?Math.floor(ago/60)+' س':Math.floor(ago/1440)+' ي';
-h+='<div class="feed-item" onclick="window.open(\''+n.link+'\',\'_blank\')"><div class="feed-src"><span class="src-dot" style="background:'+n.color+'"></span>'+n.src+'</div><div class="feed-title">'+n.title+'</div><div class="feed-meta"><span>'+ags+'</span></div></div>'});
-document.getElementById('feed').innerHTML=h;
-document.getElementById('feed-count').textContent=allNews.length;
-document.getElementById('s-feeds').textContent=allNews.length+' خبر';
-buildTicker()}
+function mark() {
+  for (const b of $('list').querySelectorAll('button')) {
+    const on = slots.some((s) => s.ch === +b.dataset.ch);
+    b.setAttribute('aria-pressed', on);
+    b.lastElementChild.textContent = on ? 'على الشاشة' : CHANNELS[b.dataset.ch].from;
+  }
+  for (const b of $('count').children) b.setAttribute('aria-pressed', +b.dataset.n === slots.length);
+}
 
-function renderFeedFallback(){
-var items=['مستجدات في المنطقة العربية — متابعة مستمرة','أسعار النفط تشهد تقلبات في الأسواق العالمية','اجتماعات دبلوماسية رفيعة المستوى في المنطقة','تطورات اقتصادية جديدة في دول الخليج','تحديثات على الأوضاع الإقليمية والدولية'];
-var h='';items.forEach(function(t){h+='<div class="feed-item"><div class="feed-src"><span class="src-dot" style="background:var(--blue)"></span>ArabWatch</div><div class="feed-title">'+t+'</div><div class="feed-meta"><span>الآن</span></div></div>'});
-document.getElementById('feed').innerHTML=h;document.getElementById('feed-count').textContent='5';document.getElementById('s-feeds').textContent='5 أخبار'}
+// screens that have no channel take the next ones of the guide
+function fill() {
+  const free = chosen().filter((i) => !slots.some((s) => s.ch === i));
+  for (const s of slots) if (s.ch === null && free.length) { s.ch = free.shift(); s.turn = ++turn; draw(s); }
+}
 
-function buildTicker(){
-var tk=document.getElementById('ticker');var h='';
-allNews.slice(0,20).forEach(function(n){h+='<span class="ticker-item"><b>'+n.src+'</b> '+n.title+' <span class="ticker-dot"></span></span>'});
-tk.innerHTML=h+h}
-loadFeeds();
+function setCount(n) {
+  while (slots.length > n) slots.pop().cell.remove();
+  while (slots.length < n) {
+    const s = { ch: null, cell: make('div', { class: 'cell' }), turn: 0 };
+    slots.push(s); $('power').before(s.cell); draw(s);
+  }
+  $('screens').dataset.n = n;
+  fill(); mark();
+}
 
-// ═══ WEATHER ═══
-fetch('https://api.open-meteo.com/v1/forecast?latitude=29.38&longitude=47.98&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia/Kuwait').then(function(r){return r.json()}).then(function(d){
-var c=d.current;
-document.getElementById('wx-temp').textContent=Math.round(c.temperature_2m)+'°';
-document.getElementById('wx-hum').textContent=c.relative_humidity_2m+'%';
-document.getElementById('wx-wind').textContent=Math.round(c.wind_speed_10m)+' كم/س';
-var wc=c.weather_code;var icons={0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌧',55:'🌧',61:'🌧',63:'🌧',65:'🌧',71:'🌨',73:'🌨',80:'🌦',95:'⛈'};
-document.getElementById('wx-icon').textContent=icons[wc]||'☀️';
-var descs={0:'صافي',1:'غالبا صافي',2:'غائم جزئياً',3:'غائم',45:'ضبابي',51:'رذاذ خفيف',61:'ممطر',71:'ثلجي',95:'عاصفة رعدية'};
-document.getElementById('wx-desc').textContent=descs[wc]||'صافي'}).catch(function(){document.getElementById('wx-desc').textContent='غير متاح'});
+function choose(i) {
+  const there = slots.find((s) => s.ch === i);
+  const s = there || slots.find((x) => x.ch === null) || slots.reduce((a, b) => (a.turn < b.turn ? a : b));
+  s.ch = there ? null : i;
+  s.turn = ++turn;
+  draw(s); mark();
+}
 
-// ═══ CURRENCIES ═══
-fetch('https://open.er-api.com/v6/latest/KWD').then(function(r){return r.json()}).then(function(d){
-var pairs=[['USD','الدولار','🇺🇸'],['SAR','الريال السعودي','🇸🇦'],['AED','الدرهم الإماراتي','🇦🇪'],['QAR','الريال القطري','🇶🇦'],['BHD','الدينار البحريني','🇧🇭'],['OMR','الريال العماني','🇴🇲'],['EUR','اليورو','🇪🇺'],['GBP','الجنيه الإسترليني','🇬🇧']];
-var h='';pairs.forEach(function(p){var v=d.rates[p[0]];h+='<div class="cur-row"><span class="cur-name">'+p[2]+' '+p[1]+'</span><span class="cur-val">'+v.toFixed(p[0]==='BHD'||p[0]==='OMR'?4:2)+'</span></div>'});
-document.getElementById('cur-list').innerHTML=h}).catch(function(){document.getElementById('cur-list').innerHTML='<div style="font-size:.6rem;color:var(--t3)">غير متاح حالياً</div>'});
+function run(on) {
+  running = on;
+  keep.set('arabwatch-on', on ? '1' : '0');
+  $('screens').classList.toggle('on', on);
+  $('power').hidden = on; $('off').hidden = !on;
+  slots.forEach(draw);
+}
 
-// ═══ OIL PRICES ═══
-(function(){document.getElementById('oil-list').innerHTML='<div class="cur-row"><span class="cur-name">🛢️ خام برنت</span><span class="cur-val" style="color:var(--amber)">$--</span></div><div class="cur-row"><span class="cur-name">🛢️ خام WTI</span><span class="cur-val" style="color:var(--amber)">$--</span></div><div class="cur-row"><span class="cur-name">⛽ الغاز الطبيعي</span><span class="cur-val" style="color:var(--cyan)">$--</span></div>';
-fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR').then(function(r){return r.json()}).then(function(){
-document.getElementById('oil-list').innerHTML='<div class="cur-row"><span class="cur-name">🛢️ خام برنت</span><span class="cur-val" style="color:var(--amber)">$72.4</span></div><div class="cur-row"><span class="cur-name">🛢️ خام WTI</span><span class="cur-val" style="color:var(--amber)">$68.8</span></div><div class="cur-row"><span class="cur-name">⛽ الغاز الطبيعي</span><span class="cur-val" style="color:var(--cyan)">$3.82</span></div>'}).catch(function(){})})();
+/* ---------- the guide ---------- */
+const GROUPS = [...new Set(CHANNELS.map((c) => c.group))];
+function list() {
+  const box = $('list'); box.replaceChildren();
+  for (const g of group ? [group] : GROUPS) {
+    box.append(make('h3', null, g));
+    CHANNELS.forEach((c, i) => { if (c.group === g) box.append(make('button', { type: 'button', 'data-ch': i }, make('span', null, c.name), make('small', null, c.from))); });
+  }
+  box.scrollTop = 0;
+  for (const b of $('groups').children) b.setAttribute('aria-pressed', b.dataset.g === group);
+}
+$('groups').append(...['', ...GROUPS].map((g) => make('button', { type: 'button', 'data-g': g }, g || 'الكل')));
+$('count').append(...[1, 2, 4, 6, 9].map((n) => make('button', { type: 'button', 'data-n': n, 'aria-label': `عدد الشاشات ${n}` }, String(n))));
+$('total').textContent = `${CHANNELS.length} قناة`;
+$('groups').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  group = b.dataset.g; list();
+  for (const s of slots) { s.ch = null; draw(s); }
+  fill(); mark();
+});
+$('count').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setCount(+b.dataset.n); });
+$('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) choose(+b.dataset.ch); });
+$('power').addEventListener('click', () => { run(true); $('off').focus(); });
+$('off').addEventListener('click', () => { run(false); $('power').focus(); });
+list(); setCount(1);
+if (keep.get('arabwatch-on') === '1') run(true);
 
-// ═══ WORLD CLOCKS ═══
-function rClocks(){
-var cities=[{n:'الكويت',tz:'Asia/Kuwait'},{n:'الرياض',tz:'Asia/Riyadh'},{n:'دبي',tz:'Asia/Dubai'},{n:'الدوحة',tz:'Asia/Qatar'},{n:'القاهرة',tz:'Africa/Cairo'},{n:'لندن',tz:'Europe/London'},{n:'نيويورك',tz:'America/New_York'},{n:'طوكيو',tz:'Asia/Tokyo'}];
-var h='';cities.forEach(function(c){
-var t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:c.tz});
-h+='<div class="clock-w"><div class="clock-city">'+c.n+'</div><div class="clock-time">'+t+'</div></div>'});
-document.getElementById('clocks').innerHTML=h;
-document.getElementById('clk').textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Kuwait'})+' KWT';
-setTimeout(rClocks,10000)}
-rClocks();
+/* ---------- the news ---------- */
+const FIRST = 12, MOST = 40;
+const ago = new Intl.RelativeTimeFormat('ar-u-nu-latn', { numeric: 'always' });
+const plain = (html) => new DOMParser().parseFromString(html, 'text/html').documentElement.textContent.trim();
+const when = (d) => {
+  const m = Math.round((Date.now() - d) / 60000);
+  if (!Number.isFinite(m)) return '';
+  return m < 1 ? 'الآن' : m < 60 ? ago.format(-m, 'minute') : m < 1440 ? ago.format(-Math.floor(m / 60), 'hour') : ago.format(-Math.floor(m / 1440), 'day');
+};
+// the feeds come through rss2json, which gives its times in UTC and without saying so
+async function feed(f) {
+  const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.feed)}`, { signal: AbortSignal.timeout(9000) });
+  const d = await r.json();
+  return (d.items || []).filter((i) => i.title && /^https?:\/\//.test(i.link)).map((i) => ({ title: plain(i.title), link: i.link, from: f.name, at: Date.parse(`${String(i.pubDate).replace(' ', 'T')}Z`) }));
+}
+async function news() {
+  const say = $('news-say');
+  $('again').disabled = true;
+  const got = (await Promise.allSettled(FEEDS.map(feed))).map((r) => (r.status === 'fulfilled' ? r.value : []));
+  $('again').disabled = false;
+  const items = got.flat().sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, MOST);
+  const lost = FEEDS.filter((_, i) => !got[i].length).map((f) => f.name);
+  say.hidden = !lost.length;
+  say.textContent = items.length ? `لم يصل شيء من ${lost.join(' و')}` : 'لم تصل الأخبار، فتأكد من اتصالك ثم اضغط «حدث الأخبار»';
+  if (!items.length) return;
+  $('items').replaceChildren(...items.map((n, i) => {
+    const li = make('li', null, out(n.link, n.title), make('small', null, [n.from, when(n.at)].filter(Boolean).join('، ')));
+    li.hidden = i >= FIRST;
+    return li;
+  }));
+  $('more').hidden = items.length <= FIRST;
+}
+$('more').addEventListener('click', () => { const next = $('items').children[FIRST]; for (const li of $('items').children) li.hidden = false; $('more').hidden = true; next.querySelector('a').focus(); });
+$('again').addEventListener('click', news);
+$('from-news').append(...FEEDS.flatMap((f, i) => [i ? ' و' : '', out(f.site, f.name)]), ' عن طريق ', out('https://rss2json.com/', 'rss2json'));
+$('papers').append(...PAPERS.map(([name, href]) => make('li', null, out(href, name))));
+news();
 
-// ═══ TRENDING ═══
-(function(){var trends=['#غزة','#الكويت','#السعودية','#النفط','#الدولار','#مجلس_الأمة','#الخليج','#اقتصاد'];
-var h='';trends.forEach(function(t,i){h+='<div class="trend-item"><span class="trend-rank">'+(i+1)+'</span><span class="trend-text" style="color:var(--blue)">'+t+'</span></div>'});
-document.getElementById('trends').innerHTML=h})();
+/* ---------- the weather: the codes are those of the World Meteorological Organization ---------- */
+const SKY = [[0, 'صحو'], [1, 'صحو غالبا'], [2, 'غائم جزئيا'], [3, 'غائم'], [48, 'ضباب'], [57, 'رذاذ'], [67, 'مطر'], [77, 'ثلج'], [82, 'زخات مطر'], [86, 'زخات ثلج'], [99, 'عاصفة رعدية']];
+fetch('https://api.open-meteo.com/v1/forecast?latitude=29.38&longitude=47.98&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia/Kuwait').then((r) => r.json()).then(({ current: c }) => {
+  $('wx-t').textContent = `${Math.round(c.temperature_2m)}°`;
+  $('wx-d').textContent = (SKY.find(([to]) => c.weather_code <= to) || [0, ''])[1];
+  $('wx-h2o').textContent = `${c.relative_humidity_2m}%`;
+  $('wx-w').textContent = `${Math.round(c.wind_speed_10m)} كم/س`;
+  $('wx').hidden = false; $('wx-say').hidden = true;
+}).catch(() => { $('wx-say').textContent = 'لم تصل قراءة الطقس'; });
 
-// ═══ RSS SOURCES LIST ═══
-(function(){var h='';RSS_SOURCES.forEach(function(s){h+='<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)"><span style="width:6px;height:6px;border-radius:50%;background:'+s.color+'"></span><span style="font-size:.7rem;font-weight:600">'+s.name+'</span><span style="font-size:.5rem;color:var(--t3);margin-right:auto">'+s.cat+'</span></div>'});
-document.getElementById('rss-list').innerHTML=h})();
+/* ---------- the currencies ---------- */
+const MONEY = [['USD', 'دولار أمريكي', 2], ['SAR', 'ريال سعودي', 2], ['AED', 'درهم إماراتي', 2], ['QAR', 'ريال قطري', 2], ['BHD', 'دينار بحريني', 4], ['OMR', 'ريال عماني', 4], ['EUR', 'يورو', 2], ['GBP', 'جنيه إسترليني', 2]];
+fetch('https://open.er-api.com/v6/latest/KWD').then((r) => r.json()).then((d) => {
+  $('fx').append(...MONEY.map(([code, name, n]) => make('div', null, make('dt', null, name), make('dd', null, d.rates[code].toFixed(n)))));
+  $('fx-say').hidden = true;
+  if (d.time_last_update_unix) {
+    $('fx-date').textContent = `أسعار ${new Date(d.time_last_update_unix * 1000).toLocaleDateString('ar-KW-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'Asia/Kuwait' })}`;
+    $('fx-date').hidden = false;
+  }
+}).catch(() => { $('fx').replaceChildren(); $('fx-say').textContent = 'لم تصل أسعار العملات'; });
 
-// ═══ INIT ═══
-rVg();document.getElementById('s-ch').textContent=CH.length+' قناة';
+/* ---------- the clocks ---------- */
+const CITIES = [['الكويت', 'Asia/Kuwait'], ['الرياض', 'Asia/Riyadh'], ['الدوحة', 'Asia/Qatar'], ['دبي', 'Asia/Dubai'], ['القاهرة', 'Africa/Cairo'], ['لندن', 'Europe/London'], ['نيويورك', 'America/New_York'], ['طوكيو', 'Asia/Tokyo']];
+$('ck').append(...CITIES.map(([name]) => make('div', null, make('dt', null, name), make('dd', { dir: 'ltr' }))));
+const tick = () => {
+  const now = new Date();
+  CITIES.forEach(([, timeZone], i) => { $('ck').children[i].lastElementChild.textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone }); });
+  setTimeout(tick, 60000 - (now % 60000));
+};
+tick();
+
+/* ---------- the map ---------- */
+$('map-go').addEventListener('click', () => {
+  $('map').replaceChildren(make('iframe', { src: 'https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14000000!2d45!3d25!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sar!2skw!4v1!5m2!1sar!2skw', title: 'خريطة المنطقة', allowfullscreen: '', referrerpolicy: 'no-referrer-when-downgrade' }));
+});
 </script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذا الموقع من عمل علي العنزي ولا يمثل القنوات والصحف التي يذكرها، وما فيه من بث وأخبار لأصحابه ويظهر كما نشروه، فلا يسجل الموقع شيئا منه ولا يعدله، وقد تتوقف قناة عن البث في أي وقت.</span><span data-l="en" lang="en" dir="ltr">This site is the work of Ali AlEnezi and does not represent the channels and newspapers it names. The streams and the news belong to their owners and appear as they published them. Nothing is recorded or changed, and a channel can go off the air at any time.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+      <button type="button" class="sq-text" data-sq-lang><span data-l="ar" lang="ar" dir="rtl">English</span><span data-l="en" lang="en" dir="ltr">العربية</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#screens" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الشاشة</span><span data-l="en" lang="en" dir="ltr">The screen</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط «شغل البث» فتبدأ القناة، وبعدها تعمل كل قناة تختارها مباشرة.</span><span data-l="en" lang="en" dir="ltr">Press the button and the channel starts. After that every channel you choose plays at once.</span></p></div>
+      <div class="sq-step" data-at=".count" hidden><h2><span data-l="ar" lang="ar" dir="rtl">عدد الشاشات</span><span data-l="en" lang="en" dir="ltr">How many screens</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر عدد القنوات التي تراها معا، من واحدة إلى 9.</span><span data-l="en" lang="en" dir="ltr">Choose how many channels you watch together, from one to nine.</span></p></div>
+      <div class="sq-step" data-at=".guide" hidden><h2><span data-l="ar" lang="ar" dir="rtl">دليل القنوات</span><span data-l="en" lang="en" dir="ltr">The channels</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط على قناة لتعرضها، واضغط عليها مرة أخرى لترفعها عن الشاشة.</span><span data-l="en" lang="en" dir="ltr">Press a channel to show it, and press it again to take it off the screen.</span></p></div>
+      <div class="sq-step" data-at=".news" hidden><h2><span data-l="ar" lang="ar" dir="rtl">آخر الأخبار</span><span data-l="en" lang="en" dir="ltr">The latest news</span></h2><p><span data-l="ar" lang="ar" dir="rtl">عناوين من ثلاثة مواقع، ويفتح كل عنوان خبره في موقعه.</span><span data-l="en" lang="en" dir="ltr">Headlines from three news sites. Each one opens the story on its own site.</span></p></div>
+      <div class="sq-step" data-at=".rates" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أسعار العملات</span><span data-l="en" lang="en" dir="ltr">The currencies</span></h2><p><span data-l="ar" lang="ar" dir="rtl">قيمة الدينار الكويتي أمام 8 عملات، وتحتها تاريخ الأسعار.</span><span data-l="en" lang="en" dir="ltr">What one Kuwaiti dinar is worth in eight currencies, with the date of the rates under them.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="arabwatch-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
