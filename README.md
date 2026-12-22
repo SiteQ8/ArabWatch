@@ -41,7 +41,7 @@ The channels are the `CHANNELS` list in `docs/index.html`, one line for each:
 { name: 'تلفزيون الكويت', from: 'الكويت', group: 'الكويت', id: 'b3XwOlbEVBU' },
 ```
 
-`id` is the last part of the address of the live stream on YouTube. A station that restarts its stream gets a new one, and the old one stops playing. The link under each screen searches YouTube for the channel, which is the quickest way to find the new number. `FEEDS` holds the three news feeds in the same way.
+`id` is the last part of the address of the live stream on YouTube. A station that restarts its stream gets a new one, and the old one stops playing. The link under a screen searches YouTube for the channel, which is the quickest way to find the new number. It is hidden when six or nine channels are shown, so that their names fit. `FEEDS` holds the three news feeds in the same way.
 
 ## Where the data comes from
 
@@ -58,17 +58,17 @@ The browser asks these services directly. When one of them does not answer, its 
 <!-- about -->
 ## About
 
-A page for anyone who follows more than one Arabic channel at a time. It shows up to nine of them together from YouTube, with the latest news, the weather in Kuwait and the currencies. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. Each channel has a stream number on YouTube that changes when the station starts its stream again, so one line of the page is updated and the rest stay as they are.
+A page for anyone who follows more than one Arabic channel at a time. It shows up to nine of them together from YouTube, with the latest news, the weather in Kuwait and exchange rates. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. Each channel has a stream number on YouTube that changes when the station starts its stream again, so one line of the page is updated and the rest stay as they are.
 
 <div dir="rtl">
 
 ## عن الأداة
 
-صفحة لمن يتابع أكثر من قناة عربية في وقت واحد، تعرض منها حتى 9 معا من YouTube، ومعها آخر الأخبار والطقس في الكويت وأسعار العملات.
+صفحة لمن يتابع أكثر من قناة عربية في وقت واحد، تعرض له حتى 9 قنوات معا من YouTube، وبجانبها آخر الأخبار والطقس في الكويت وأسعار العملات.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
 
-لكل قناة رقم بث في YouTube يتغير إذا أعادت القناة بثها، فيبدل الرقم في سطر واحد من الصفحة وتبقى بقية القنوات كما هي.
+لكل قناة رقم بث في YouTube يتغير إذا بدأت القناة بثا جديدا، فيبدل الرقم في سطر واحد من الصفحة وتبقى بقية القنوات كما هي.
 
 </div>
 <!-- /about -->

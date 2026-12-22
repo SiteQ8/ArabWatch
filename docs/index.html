@@ -54,21 +54,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .screens { position: relative; display: grid; gap: 4px; background: var(--well); border-radius: 10px; overflow: hidden; }
 .screens[data-n='2'], .screens[data-n='4'] { grid-template-columns: 1fr 1fr; }
 .screens[data-n='6'], .screens[data-n='9'] { grid-template-columns: repeat(3, 1fr); }
-.cell { min-width: 0; background: var(--well); }
+.cell { min-width: 0; background: var(--well); container-type: inline-size; }
+@container (max-width: 340px) { .cap a { display: none; } }   /* a small screen keeps the name of its channel whole */
 .pic { aspect-ratio: 16 / 9; background: var(--set); display: grid; place-items: center; }
 .pic iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--well); }
 .still { padding: 12px; text-align: center; font-weight: 600; line-height: 1.5; font-size: clamp(1rem, 2.4vw, 1.375rem); }
 .screens[data-n='1'] .still { font-size: clamp(1.5rem, 5vw, 3.25rem); padding-bottom: 14%; }
-.screens:not([data-n='1']) .pic { align-items: start; }
 .empty { color: var(--soft); font-weight: 400; font-size: .9375rem; }
 .cap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 14px; background: var(--panel); font-size: .875rem; color: var(--soft); }
-.cap b { color: var(--ink); font-weight: 600; margin-inline-end: 10px; }
+.cap b { color: var(--ink); font-weight: 600; margin-inline-end: 6px; }
 .cap span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cap a { flex: none; color: var(--soft); }
 .cap a:hover { color: var(--amber); }
 .power { position: absolute; inset: 0; margin: auto; width: fit-content; height: 56px; display: inline-flex; align-items: center; gap: 12px; padding: 0 28px; border-radius: 10px; background: var(--amber); color: var(--on); font-weight: 600; font-size: 1.125rem; }
 .power:hover { background: var(--ink); }
 .screens[data-n='1'] .power { transform: translateY(18%); }
+.screens:not([data-n='1']) .power { position: static; grid-column: 1 / -1; margin: 12px auto 8px; }   /* its own strip, so it covers no name */
 .set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 14px; }
 .count { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
 .count div { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -154,7 +155,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .screens[data-n='2'] { grid-template-columns: 1fr; }
   .screens[data-n='6'], .screens[data-n='9'] { grid-template-columns: 1fr 1fr; }
   .screens:not([data-n='1'], [data-n='2']) .cap span b { margin: 0; }
-  .screens:not([data-n='1'], [data-n='2']) .cap :is(i, a), .screens:not(.on, [data-n='1'], [data-n='2']) .cap { display: none; }
+  .screens:not([data-n='1'], [data-n='2']) .cap i, .screens:not(.on, [data-n='1'], [data-n='2']) .cap { display: none; }
   .list { grid-template-columns: 1fr 1fr; }
   .list button { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 0; }
   .count > span { font-size: .9375rem; }
@@ -350,7 +351,7 @@ function draw(slot) {
   const cap = make('div', { class: 'cap' });
   if (c) {
     const find = out(`https://www.youtube.com/results?search_query=${encodeURIComponent(`قناة ${c.name} بث مباشر`)}`, 'ابحث عنها في YouTube');
-    cap.append(make('span', null, running ? make('b', null, c.name) : null, make('i', { style: 'font-style:normal' }, c.from)), find);
+    cap.append(make('span', null, ...(running ? [make('b', null, c.name), ' '] : []), make('i', { style: 'font-style:normal' }, c.from)), find);
   }
   slot.cell.replaceChildren(pic, cap);
 }
@@ -374,7 +375,7 @@ function setCount(n) {
   while (slots.length > n) slots.pop().cell.remove();
   while (slots.length < n) {
     const s = { ch: null, cell: make('div', { class: 'cell' }), turn: 0 };
-    slots.push(s); $('power').before(s.cell); draw(s);
+    slots.push(s); $('screens').append(s.cell); draw(s);
   }
   $('screens').dataset.n = n;
   fill(); mark();
@@ -446,7 +447,7 @@ async function news() {
   const items = got.flat().sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, MOST);
   const lost = FEEDS.filter((_, i) => !got[i].length).map((f) => f.name);
   say.hidden = !lost.length;
-  say.textContent = items.length ? `لم يصل شيء من ${lost.join(' و')}` : 'لم تصل الأخبار، فتأكد من اتصالك ثم اضغط «حدث الأخبار»';
+  say.textContent = items.length ? `لم يصل شيء من ${lost.join(' و')}.` : 'لم تصل الأخبار، فتأكد من اتصالك ثم اضغط «حدث الأخبار».';
   if (!items.length) return;
   $('items').replaceChildren(...items.map((n, i) => {
     const li = make('li', null, out(n.link, n.title), make('small', null, [n.from, when(n.at)].filter(Boolean).join('، ')));
@@ -469,7 +470,7 @@ fetch('https://api.open-meteo.com/v1/forecast?latitude=29.38&longitude=47.98&cur
   $('wx-h2o').textContent = `${c.relative_humidity_2m}%`;
   $('wx-w').textContent = `${Math.round(c.wind_speed_10m)} كم/س`;
   $('wx').hidden = false; $('wx-say').hidden = true;
-}).catch(() => { $('wx-say').textContent = 'لم تصل قراءة الطقس'; });
+}).catch(() => { $('wx-say').textContent = 'لم تصل قراءة الطقس.'; });
 
 /* ---------- the currencies ---------- */
 const MONEY = [['USD', 'دولار أمريكي', 2], ['SAR', 'ريال سعودي', 2], ['AED', 'درهم إماراتي', 2], ['QAR', 'ريال قطري', 2], ['BHD', 'دينار بحريني', 4], ['OMR', 'ريال عماني', 4], ['EUR', 'يورو', 2], ['GBP', 'جنيه إسترليني', 2]];
@@ -480,7 +481,7 @@ fetch('https://open.er-api.com/v6/latest/KWD').then((r) => r.json()).then((d) =>
     $('fx-date').textContent = `أسعار ${new Date(d.time_last_update_unix * 1000).toLocaleDateString('ar-KW-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'Asia/Kuwait' })}`;
     $('fx-date').hidden = false;
   }
-}).catch(() => { $('fx').replaceChildren(); $('fx-say').textContent = 'لم تصل أسعار العملات'; });
+}).catch(() => { $('fx').replaceChildren(); $('fx-say').textContent = 'لم تصل أسعار العملات.'; });
 
 /* ---------- the clocks ---------- */
 const CITIES = [['الكويت', 'Asia/Kuwait'], ['الرياض', 'Asia/Riyadh'], ['الدوحة', 'Asia/Qatar'], ['دبي', 'Asia/Dubai'], ['القاهرة', 'Africa/Cairo'], ['لندن', 'Europe/London'], ['نيويورك', 'America/New_York'], ['طوكيو', 'Asia/Tokyo']];
@@ -516,7 +517,7 @@ $('map-go').addEventListener('click', () => {
     <p class="sq-n"></p>
     <div aria-live="polite">
       <div class="sq-step" data-at="#screens" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الشاشة</span><span data-l="en" lang="en" dir="ltr">The screen</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط «شغل البث» فتبدأ القناة، وبعدها تعمل كل قناة تختارها مباشرة.</span><span data-l="en" lang="en" dir="ltr">Press the button and the channel starts. After that every channel you choose plays at once.</span></p></div>
-      <div class="sq-step" data-at=".count" hidden><h2><span data-l="ar" lang="ar" dir="rtl">عدد الشاشات</span><span data-l="en" lang="en" dir="ltr">How many screens</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر عدد القنوات التي تراها معا، من واحدة إلى 9.</span><span data-l="en" lang="en" dir="ltr">Choose how many channels you watch together, from one to nine.</span></p></div>
+      <div class="sq-step" data-at=".count" hidden><h2><span data-l="ar" lang="ar" dir="rtl">عدد الشاشات</span><span data-l="en" lang="en" dir="ltr">How many screens</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر عدد القنوات التي تراها معا، من واحدة إلى تسع.</span><span data-l="en" lang="en" dir="ltr">Choose how many channels you watch together, from one to nine.</span></p></div>
       <div class="sq-step" data-at=".guide" hidden><h2><span data-l="ar" lang="ar" dir="rtl">دليل القنوات</span><span data-l="en" lang="en" dir="ltr">The channels</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط على قناة لتعرضها، واضغط عليها مرة أخرى لترفعها عن الشاشة.</span><span data-l="en" lang="en" dir="ltr">Press a channel to show it, and press it again to take it off the screen.</span></p></div>
       <div class="sq-step" data-at=".news" hidden><h2><span data-l="ar" lang="ar" dir="rtl">آخر الأخبار</span><span data-l="en" lang="en" dir="ltr">The latest news</span></h2><p><span data-l="ar" lang="ar" dir="rtl">عناوين من ثلاثة مواقع، ويفتح كل عنوان خبره في موقعه.</span><span data-l="en" lang="en" dir="ltr">Headlines from three news sites. Each one opens the story on its own site.</span></p></div>
       <div class="sq-step" data-at=".rates" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أسعار العملات</span><span data-l="en" lang="en" dir="ltr">The currencies</span></h2><p><span data-l="ar" lang="ar" dir="rtl">قيمة الدينار الكويتي أمام 8 عملات، وتحتها تاريخ الأسعار.</span><span data-l="en" lang="en" dir="ltr">What one Kuwaiti dinar is worth in eight currencies, with the date of the rates under them.</span></p></div>
