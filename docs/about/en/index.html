@@ -1,70 +1,42 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About ArabWatch</title>
-<meta name="description" content="A page for anyone who follows more than one Arabic channel at a time. It shows up to nine of them together from YouTube, with the latest news, the weather in Kuwait and exchange rates.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ArabWatch | Nine Arabic channels on one screen</title>
+<meta name="description" content="Nine Arabic channels on one screen, with headlines, weather and exchange rates.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/ArabWatch/about/en/">
-<link rel="alternate" hreflang="en" href="https://siteq8.github.io/ArabWatch/about/en/">
 <link rel="alternate" hreflang="ar" href="https://siteq8.github.io/ArabWatch/about/">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/ArabWatch/about/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About ArabWatch">
-<meta property="og:description" content="A page for anyone who follows more than one Arabic channel at a time. It shows up to nine of them together from YouTube, with the latest news, the weather in Kuwait and exchange rates.">
+<meta property="og:title" content="ArabWatch | Nine Arabic channels on one screen">
+<meta property="og:description" content="Nine Arabic channels on one screen, with headlines, weather and exchange rates.">
 <meta property="og:url" content="https://siteq8.github.io/ArabWatch/about/en/">
-<meta property="og:image" content="https://siteq8.github.io/ArabWatch/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/ArabWatch/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f141a">
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
-<link rel="stylesheet" href="../about.css">
+<link rel="stylesheet" href="../page.css">
+<script src="../film.js" defer></script>
+<script src="../copy.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../../"><img src="../mark.svg" width="44" height="44" alt=""><span>ArabWatch</span></a>
-    <div class="ends">
-      <a class="lang" href="../" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../../">Open the site</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">ArabWatch</span></h1>
-        <p class="lead">A page for anyone who follows more than one Arabic channel at a time. It shows up to nine of them together from YouTube, with the latest news, the weather in Kuwait and exchange rates.</p>
-        <p class="lead">Each channel has a stream number on YouTube that changes when the station starts its stream again, so one line of the page is updated and the rest stay as they are.</p>
-        <p class="actions"><a class="btn" href="../../">Open the site</a></p>
-      </div>
-      <div class="stage alone">
-        <a class="screen" href="../../" tabindex="-1" aria-hidden="true"><img src="../shot-en.webp" width="1200" height="750" alt=""></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="../author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
+<body class="f-app">
+<a class="skip" href="#screens">Skip to how the screen is divided</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/">Tools by Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/ArabWatch">Code</a><a href="../" lang="ar" hreflang="ar">العربية</a><a class="go" href="../../">Open ArabWatch</a></nav></div></header>
+<main>
+<div class="wrap top"><h1 dir="ltr" lang="en">ArabWatch</h1><p class="ask">Up to nine Arabic channels on one screen, with the latest headlines, the weather and the rate of the dinar. You see them all and listen to one.</p></div>
+<figure class="film"><video src="../flow.mp4" poster="../flow.jpg" data-phone="../flow-phone" width="1984" height="1216" loop muted playsinline preload="metadata" aria-label="Ten seconds of ArabWatch with invented channels: one screen, then four, then nine, then the headlines, the weather and the rate of the dinar"></video><button type="button" hidden></button><figcaption>One screen, then four, then nine, and under them the headlines, the weather and the dinar. Everything in the film is made up, from the channels to the weather.</figcaption></figure>
+<section class="wrap s" id="screens"><h2>How many screens do you need?</h2><p>Every screen starts without sound and has a sound button of its own, so you open the voice you want and keep your eye on the rest. The more screens there are, the more your connection has to carry.</p><ol class="plans"><li><svg viewBox="0 0 162 92" class="d" aria-hidden="true"><rect class="pf" x="1" y="1" width="160" height="90"/></svg><b>1</b><p>to watch</p><p class="mb"><span class="num">1.1</span> megabits a second</p></li><li><svg viewBox="0 0 162 92" class="d" aria-hidden="true"><rect class="pf" x="1" y="1" width="160" height="90"/><path class="pl" d="M81.00 1V91"/></svg><b>2</b><p>to compare how two channels tell the same story</p><p class="mb"><span class="num">2.2</span> megabits a second</p></li><li><svg viewBox="0 0 162 92" class="d" aria-hidden="true"><rect class="pf" x="1" y="1" width="160" height="90"/><path class="pl" d="M81.00 1V91M1 46.00H161"/></svg><b>4</b><p>when the family cannot agree on a channel</p><p class="mb"><span class="num">4.4</span> megabits a second</p></li><li><svg viewBox="0 0 162 92" class="d" aria-hidden="true"><rect class="pf" x="1" y="1" width="160" height="90"/><path class="pl" d="M54.33 1V91M107.67 1V91M1 46.00H161"/></svg><b>6</b><p>to follow an event that has several reporters on it</p><p class="mb"><span class="num">6.6</span> megabits a second</p></li><li><svg viewBox="0 0 162 92" class="d" aria-hidden="true"><rect class="pf" x="1" y="1" width="160" height="90"/><path class="pl" d="M54.33 1V91M107.67 1V91M1 31.00H161M1 61.00H161"/></svg><b>9</b><p>when you are waiting for news and do not know who will have it first</p><p class="mb"><span class="num">9.9</span> megabits a second</p></li></ol><p>The speeds are for streams at 480p. They are what <a href="https://support.google.com/youtube/answer/78358">YouTube recommends</a> for one video, times the number of screens. If the picture stutters, show fewer.</p></section>
+<section class="wrap s"><div class="two"><h2>Who your browser asks, and when</h2><p>The page is a single file, with no server behind it to collect anything about you. Your browser asks each source itself. When a source does not answer, the page says that nothing came and puts no figure in its place.</p><div><div class="scroll"><table class="tab stack who2"><thead><tr><th scope="col">Source</th><th scope="col">When your browser asks it</th><th scope="col">What comes back</th></tr></thead><tbody><tr><th scope="row"><bdi dir="ltr" lang="en">rss2json</bdi></th><td data-h="When your browser asks it">when you open the page, and when you ask for the news again</td><td data-h="What comes back">the headlines of Al Jazeera, BBC Arabic and France 24, newest first</td></tr><tr><th scope="row"><bdi dir="ltr" lang="en">Open-Meteo</bdi></th><td data-h="When your browser asks it">when you open the page</td><td data-h="What comes back">temperature, humidity and wind in Kuwait</td></tr><tr><th scope="row"><bdi dir="ltr" lang="en">ExchangeRate-API</bdi></th><td data-h="When your browser asks it">when you open the page</td><td data-h="What comes back">what one Kuwaiti dinar is worth in eight currencies</td></tr><tr><th scope="row"><bdi dir="ltr" lang="en">YouTube</bdi></th><td data-h="When your browser asks it">when you start the stream</td><td data-h="What comes back">the stream itself, as the channel sends it</td></tr><tr><th scope="row"><bdi dir="ltr" lang="en">Google Maps</bdi></th><td data-h="When your browser asks it">when you open the map</td><td data-h="What comes back">a map of the region</td></tr></tbody></table></div><p>The time in eight cities is worked out by your own device, and nobody is asked for it.</p></div></div></section>
+<section class="wrap s"><div class="two"><h2>29 channels in the guide</h2><p>Choose a group and it fills the screens. Press a channel and it takes the place of the one that has been there longest.</p><dl class="guide2"><div><dt>News</dt><dd><span>Al Jazeera</span><span>Al Arabiya</span><span>Al Hadath</span><span>Sky News Arabia</span><span>BBC Arabic</span><span>France 24</span><span>DW Arabic</span><span>RT Arabic</span><span>TRT Arabi</span><span>Al Jazeera Mubasher</span></dd></div><div><dt>Kuwait</dt><dd><span>Kuwait TV</span><span>Kuwait Sport</span><span>Majlis Al Umma</span></dd></div><div><dt>Saudi Arabia</dt><dd><span>Saudi TV</span><span>SBC</span><span>Al Ekhbariya</span><span>Rotana Khalijiah</span></dd></div><div><dt>UAE</dt><dd><span>Abu Dhabi TV</span><span>Dubai TV</span><span>Sharjah TV</span></dd></div><div><dt>The rest of the Arabian Gulf</dt><dd><span>Qatar TV</span><span>Oman TV</span><span>Bahrain TV</span></dd></div><div><dt>Egypt</dt><dd><span>Al Kahera Wal Nas</span><span>Al Mehwar</span><span>Al Hayah</span></dd></div><div><dt>Sport</dt><dd><span>beIN SPORTS</span><span>SSC</span><span>Abu Dhabi Sports</span></dd></div></dl></div></section>
+<section class="wrap s halves"><div><h2>How to begin</h2><p>Open ArabWatch and press <span lang="ar">«شغل البث»</span>, which starts the stream. There is no account and nothing to install. Your browser remembers that you started it, and the next time it starts by itself.</p><p>You can also run a copy with channels of your own. Each one is a line of <code>index.html</code> with its name and the number of its stream on YouTube.</p><div class="cmd has" data-done="Copied"><pre tabindex="0">git clone https://github.com/SiteQ8/ArabWatch.git
+cd ArabWatch/docs
+python3 -m http.server 8000</pre><button type="button" hidden>Copy</button></div></div><div><h2>Limits</h2><ul class="limits"><li>It shows what is on YouTube and nothing else. A channel that does not stream there has no place here.</li><li>A channel that restarts its stream gets a new number on YouTube. Its screen here stops until the number is changed, and a link under the screen looks for the channel there.</li><li>It does not hide you. Every source in the table sees your internet address, as if you had gone to it.</li><li>It does not record or change a stream. The channels and the news belong to their owners and appear as they published them.</li><li>The page speaks Arabic only.</li></ul></div></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>This site is the work of Ali AlEnezi and does not represent the channels and newspapers it names. The streams and the news belong to their owners and appear as they published them. Nothing is recorded or changed, and a channel can go off the air at any time.</p></div>
-    <ul>
-      <li><a href="../../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/ArabWatch">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>ArabWatch is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait. It represents none of the channels and sites it shows.</p></div><ul><li><a href="https://github.com/SiteQ8/ArabWatch">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

@@ -1,19 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="ArabWatch">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> ArabWatch
 
-# ArabWatch
+<!-- film -->
+![Ten seconds of ArabWatch with invented channels: one screen, then four, then nine, then the headlines, the weather and the rate of the dinar](docs/about/flow.gif)
 
-A page for watching Arabic television channels live, one or several at a time, with the latest news under them. The page is in Arabic.
+Nine Arabic channels on one screen, with headlines, weather and exchange rates.
 
-Open it at [siteq8.github.io/ArabWatch](https://siteq8.github.io/ArabWatch/).
+**[Open it](https://siteq8.github.io/ArabWatch/)** | [How it works](https://siteq8.github.io/ArabWatch/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-<p align="center"><img src="docs/about/shot-ar.webp" width="760" alt="The page: a large screen beside the guide of 29 channels"></p>
+The page is in Arabic, and it is for anyone who follows more than one Arabic channel at a time. Everything in the film is invented, from the channels to the weather.
 
 ## What is on it
 
@@ -56,23 +51,29 @@ The channels are the `CHANNELS` list in `docs/index.html`, one line for each:
 The browser asks these services directly. When one of them does not answer, its part of the page says so and shows no figure in its place.
 
 <!-- about -->
-## About
+## The author
 
-A page for anyone who follows more than one Arabic channel at a time. It shows up to nine of them together from YouTube, with the latest news, the weather in Kuwait and exchange rates. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. Each channel has a stream number on YouTube that changes when the station starts its stream again, so one line of the page is updated and the rest stay as they are.
+ArabWatch is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait and the author of [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). [My other tools](https://github.3li.info/)
 
 <div dir="rtl">
 
-## عن الأداة
+## بالعربية
 
-صفحة لمن يتابع أكثر من قناة عربية في وقت واحد، تعرض له حتى 9 قنوات معا من YouTube، وبجانبها آخر الأخبار والطقس في الكويت وأسعار العملات.
+<!-- film-ar -->
+تسع قنوات عربية على شاشة واحدة، ومعها العناوين والطقس وأسعار العملات.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
+**[افتحها](https://siteq8.github.io/ArabWatch/)** | [شرحها](https://siteq8.github.io/ArabWatch/about/)
+<!-- /film-ar -->
 
-لكل قناة رقم بث في YouTube يتغير إذا بدأت القناة بثا جديدا، فيبدل الرقم في سطر واحد من الصفحة وتبقى بقية القنوات كما هي.
+يبدأ كل بث بلا صوت، ولا تطلب الصفحة من YouTube شيئا قبل أن تضغط «شغل البث»، وكل ما في الفيلم من قنوات وصور وعناوين وأسعار مخترع.
+
+إذا أعادت قناة تشغيل بثها أخذت رقما جديدا في YouTube، فيبدل رقمها في سطر واحد من `docs/index.html` وتبقى بقية القنوات كما هي.
+
+&rlm;ArabWatch من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت ومؤلف [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 </div>
 <!-- /about -->
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The streams, the news and the names of the channels belong to their owners.
+MIT, see [LICENSE](LICENSE). The streams, the news and the names of the channels belong to their owners. The fonts of the pages are Righteous and Fustat, both under the SIL Open Font License.
