@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ArabWatch | القنوات العربية والأخبار في صفحة واحدة</title>
-<meta name="description" content="29 قناة عربية تبث على YouTube، تعرض منها حتى 9 معا، ومعها آخر الأخبار والطقس في الكويت وأسعار العملات.">
+<meta name="description" content="قنوات عربية تبث على YouTube، تعرض منها حتى 9 معا، ومعها آخر الأخبار والطقس في الكويت وأسعار العملات.">
 <meta name="theme-color" content="#0f141a">
 <link rel="canonical" href="https://siteq8.github.io/ArabWatch/">
 <meta property="og:type" content="website">
@@ -86,9 +86,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .groups button[aria-pressed='true'] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
 .list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
 .list h3 { padding: 14px 16px 4px; color: var(--soft); font-size: .9375rem; font-weight: 400; }
-.list button { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 42px; padding: 6px 16px; text-align: start; line-height: 1.6; border-inline-start: 3px solid transparent; }
-.list button:focus-visible { outline-offset: -4px; }
+.list button, .list a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 42px; padding: 6px 16px; text-align: start; line-height: 1.6; border-inline-start: 3px solid transparent; }
+.list button:focus-visible, .list a:focus-visible { outline-offset: -4px; }
 .list small { color: var(--soft); font-size: .9375rem; }
+.list a { text-decoration: none; }
+.list a span { text-decoration: underline 1px var(--edge); text-underline-offset: .3em; }
 .list button[aria-pressed='true'] { background: var(--raised); font-weight: 600; border-inline-start-color: var(--accent); }
 .list button[aria-pressed='true'] small { color: var(--accent); font-weight: 400; }
 
@@ -138,7 +140,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   a:hover { text-decoration-color: currentColor; }
   .top nav :is(a, button):hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; }
   .power:hover { background: var(--accent); }
-  .count button:not([aria-pressed='true']):hover, .list button:not([aria-pressed='true']):hover { background: var(--raised); }
+  .count button:not([aria-pressed='true']):hover, .list button:not([aria-pressed='true']):hover, .list a:hover { background: var(--raised); }
+  .list a:hover span { text-decoration-color: currentColor; }
   .groups button:hover, .bar button:hover { color: var(--ink); }
   .items a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
   .map button:hover { border-color: var(--ink); }
@@ -162,7 +165,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .screens:not([data-n='1'], [data-n='2']) .cap span b { margin: 0; }
   .screens:not([data-n='1'], [data-n='2']) .cap i, .screens:not(.on, [data-n='1'], [data-n='2']) .cap { display: none; }
   .list { grid-template-columns: 1fr 1fr; }
-  .list button { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 0; padding-inline: 12px; }
+  .list button, .list a { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 0; padding-inline: 12px; }
   .list h3 { padding-inline: 12px; }
   .off { margin-inline-start: 0; }
   .day, .plain { margin-top: 48px; }
@@ -280,37 +283,31 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 <script>
 'use strict';
-// "id" is the number of the live stream on YouTube. A station that restarts its stream gets a new number, and it is changed here.
+// "id" is the number of the channel on YouTube, so a screen follows the channel and not one stream of it.
+// When a station starts its stream again, the new one plays here by itself.
 const CHANNELS = [
-  { name: 'الجزيرة', from: 'قطر', group: 'أخبار', id: 'pHjmSblYX1A' },
-  { name: 'العربية', from: 'السعودية', group: 'أخبار', id: '1Rx_p3-G7ak' },
-  { name: 'الحدث', from: 'السعودية', group: 'أخبار', id: 'BN1Gc9xJoLU' },
-  { name: 'سكاي نيوز عربية', from: 'الإمارات', group: 'أخبار', id: 'skv1D3_hKMg' },
-  { name: 'BBC عربي', from: 'بريطانيا', group: 'أخبار', id: 'hLsJCluzJrs' },
-  { name: 'فرنسا 24', from: 'فرنسا', group: 'أخبار', id: 'UBzzXGbGO3I' },
-  { name: 'DW عربية', from: 'ألمانيا', group: 'أخبار', id: 'wMcSsOkqYZ8' },
-  { name: 'RT عربي', from: 'روسيا', group: 'أخبار', id: 'P0YiAZpBGOQ' },
-  { name: 'TRT عربي', from: 'تركيا', group: 'أخبار', id: 'CV6FVB9jk1I' },
-  { name: 'الجزيرة مباشر', from: 'قطر', group: 'أخبار', id: 'EwuIptsmUTI' },
-  { name: 'تلفزيون الكويت', from: 'الكويت', group: 'الكويت', id: 'b3XwOlbEVBU' },
-  { name: 'الكويت الرياضية', from: 'الكويت', group: 'الكويت', id: 'LcC9x_6DgNY' },
-  { name: 'مجلس الأمة', from: 'الكويت', group: 'الكويت', id: 'WyI2O41jjIA' },
-  { name: 'القناة السعودية', from: 'السعودية', group: 'السعودية', id: 'ByMbFHkVqRc' },
-  { name: 'SBC', from: 'السعودية', group: 'السعودية', id: '9nWzpAiS8hQ' },
-  { name: 'الإخبارية', from: 'السعودية', group: 'السعودية', id: '4gJnR0lOi5g' },
-  { name: 'روتانا خليجية', from: 'السعودية', group: 'السعودية', id: 'LxeBuOYqJgk' },
-  { name: 'قناة أبوظبي', from: 'الإمارات', group: 'الإمارات', id: 'jkkXPgEndPg' },
-  { name: 'تلفزيون دبي', from: 'الإمارات', group: 'الإمارات', id: 'EwOSjE69OBE' },
-  { name: 'قناة الشارقة', from: 'الإمارات', group: 'الإمارات', id: '_qxpgKdCYQo' },
-  { name: 'تلفزيون قطر', from: 'قطر', group: 'الخليج العربي', id: 'OPBuzqAezRA' },
-  { name: 'تلفزيون سلطنة عمان', from: 'عمان', group: 'الخليج العربي', id: 'l6tK1TuCbMs' },
-  { name: 'تلفزيون البحرين', from: 'البحرين', group: 'الخليج العربي', id: 'jvyDfxLOiDY' },
-  { name: 'القاهرة والناس', from: 'مصر', group: 'مصر', id: 'fZknLAntfKY' },
-  { name: 'المحور', from: 'مصر', group: 'مصر', id: 'djKDMHRqGCA' },
-  { name: 'الحياة', from: 'مصر', group: 'مصر', id: 'xzqLTmBuaOk' },
-  { name: 'beIN SPORTS', from: 'قطر', group: 'رياضة', id: 'NfGQ3xoBYrA' },
-  { name: 'SSC', from: 'السعودية', group: 'رياضة', id: '5v-TSsVRYZ0' },
-  { name: 'أبوظبي الرياضية', from: 'الإمارات', group: 'رياضة', id: 'SzKXAIvPjxQ' },
+  { name: 'الجزيرة', from: 'قطر', group: 'أخبار', id: 'UCfiwzLy-8yKzIbsmZTzxDgw' },
+  { name: 'العربية', from: 'السعودية', group: 'أخبار', id: 'UCahpxixMCwoANAftn6IxkTg' },
+  { name: 'الحدث', from: 'السعودية', group: 'أخبار', id: 'UCrj5BGAhtWxDfqbza9T9hqA' },
+  { name: 'سكاي نيوز عربية', from: 'الإمارات', group: 'أخبار', id: 'UCIJXOvggjKtCagMfxvcCzAA' },
+  { name: 'الشرق للأخبار', from: 'السعودية', group: 'أخبار', id: 'UCRJUVYt9gjg8MnlGacySUdg' },
+  { name: 'العربي أخبار', from: 'قطر', group: 'أخبار', id: 'UC65i3Fyq91uiUkIS0i5GLNQ' },
+  { name: 'القاهرة الإخبارية', from: 'مصر', group: 'أخبار', id: 'UCktyejXTxWaKfrgp1Oq7CMQ' },
+  { name: 'قناة المملكة', from: 'الأردن', group: 'أخبار', id: 'UC0jiFAzTgl17k7awGbuoYew' },
+  { name: 'BBC عربي', from: 'بريطانيا', group: 'أخبار', id: 'UCelk6aHijZq-GJBBB9YpReA' },
+  { name: 'فرنسا 24', from: 'فرنسا', group: 'أخبار', id: 'UCdTyuXgmJkG_O8_75eqej-w' },
+  { name: 'DW عربية', from: 'ألمانيا', group: 'أخبار', id: 'UC30ditU5JI16o5NbFsHde_Q' },
+  { name: 'الجزيرة مباشر', from: 'قطر', group: 'أخبار', id: 'UCCv1Pd24oPErw5S7zJWltnQ' },
+  { name: 'الإخبارية', from: 'السعودية', group: 'الخليج العربي', id: 'UCV01ajGl6nt09h40iDoHDNg' },
+  { name: 'القرآن الكريم', from: 'مكة المكرمة', group: 'الخليج العربي', id: 'UCos52azQNBgW63_9uDJoPDA' },
+  { name: 'السنة النبوية', from: 'المدينة المنورة', group: 'الخليج العربي', id: 'UCROKYPep-UuODNwyipe6JMw' },
+  { name: 'تلفزيون قطر', from: 'قطر', group: 'الخليج العربي', id: 'UC2EJXBsWR_5BTCy6R4kIO3A' },
+];
+
+// Kuwait's own channels are not on YouTube. The Ministry of Information streams them on its platform, 51, and they open there.
+const KUWAIT = [
+  ['قناة الكويت', 'https://51.com.kw/live/355/قناة-الكويت'], ['قناة الأخبار', 'https://51.com.kw/live/356/قناة-الأخبار'],
+  ['القناة الرياضية', 'https://51.com.kw/live/362/القناة-الرياضية'], ['قناة القرين', 'https://51.com.kw/live/360/قناة-القرين'],
 ];
 
 // The news column reads these feeds.
@@ -346,18 +343,21 @@ let group = '';
 let turn = 0;
 const slots = [];        // { ch, cell, turn }: the channel each screen shows, or null
 
-const chosen = () => CHANNELS.map((_, i) => i).filter((i) => !group || CHANNELS[i].group === group);
+const chosen = () => {
+  const all = CHANNELS.map((_, i) => i), mine = all.filter((i) => CHANNELS[i].group === group);
+  return mine.length ? mine : all;
+};
 
 function draw(slot) {
   const c = slot.ch === null ? null : CHANNELS[slot.ch];
   const pic = make('div', { class: 'pic' });
   if (!c) pic.append(make('p', { class: 'still empty' }, 'اختر قناة من الدليل'));
   else if (!running) pic.append(make('p', { class: 'still' }, c.name));
-  else pic.append(make('iframe', { src: `https://www.youtube.com/embed/${c.id}?autoplay=1&mute=1&rel=0&playsinline=1`, title: `بث ${c.name}`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '' }));
+  else pic.append(make('iframe', { src: `https://www.youtube.com/embed/live_stream?channel=${c.id}&autoplay=1&mute=1&rel=0&playsinline=1`, title: `بث ${c.name}`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin' }));
   const cap = make('div', { class: 'cap' });
   if (c) {
-    const find = out(`https://www.youtube.com/results?search_query=${encodeURIComponent(`قناة ${c.name} بث مباشر`)}`, 'ابحث عنها في YouTube');
-    cap.append(make('span', null, ...(running ? [make('b', null, c.name), ' '] : []), make('i', { style: 'font-style:normal' }, c.from)), find);
+    const there = out(`https://www.youtube.com/channel/${c.id}/live`, 'افتحها في YouTube');
+    cap.append(make('span', null, ...(running ? [make('b', null, c.name), ' '] : []), make('i', { style: 'font-style:normal' }, c.from)), there);
   }
   slot.cell.replaceChildren(pic, cap);
 }
@@ -407,19 +407,21 @@ function run(on) {
 const GROUPS = [...new Set(CHANNELS.map((c) => c.group))];
 function list() {
   const box = $('list'); box.replaceChildren();
-  for (const g of group ? [group] : GROUPS) {
+  for (const g of GROUPS.filter((x) => !group || x === group)) {
     box.append(make('h3', null, g));
     CHANNELS.forEach((c, i) => { if (c.group === g) box.append(make('button', { type: 'button', 'data-ch': i }, make('span', null, c.name), make('small', null, c.from))); });
   }
+  if (KUWAIT.length && (!group || group === 'الكويت')) box.append(make('h3', null, 'الكويت'), ...KUWAIT.map(([name, href]) => { const a = out(href, make('span', null, name)); a.append(make('small', null, 'في منصة 51')); return a; }));
   box.scrollTop = 0;
   for (const b of $('groups').children) b.setAttribute('aria-pressed', b.dataset.g === group);
 }
-$('groups').append(...['', ...GROUPS].map((g) => make('button', { type: 'button', 'data-g': g }, g || 'الكل')));
+$('groups').append(...['', ...GROUPS, ...(KUWAIT.length ? ['الكويت'] : [])].map((g) => make('button', { type: 'button', 'data-g': g }, g || 'الكل')));
 $('count').append(...[1, 2, 4, 6, 9].map((n) => make('button', { type: 'button', 'data-n': n, 'aria-label': `عدد الشاشات ${n}` }, String(n))));
 $('total').textContent = `${CHANNELS.length} قناة`;
 $('groups').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   group = b.dataset.g; list();
+  if (group === 'الكويت') return mark();      // these open in their own site, so the screens stay as they are
   for (const s of slots) { s.ch = null; draw(s); }
   fill(); mark();
 });
