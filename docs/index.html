@@ -419,8 +419,9 @@ $('groups').addEventListener('click', (e) => {
 });
 $('count').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setCount(+b.dataset.n); });
 $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) choose(+b.dataset.ch); });
-$('power').addEventListener('click', () => { run(true); $('off').focus(); });
-$('off').addEventListener('click', () => { run(false); $('power').focus(); });
+// the focus moves to the button that takes the place of this one, and the picture stays where it is
+$('power').addEventListener('click', () => { run(true); $('off').focus({ preventScroll: true }); });
+$('off').addEventListener('click', () => { run(false); $('power').focus({ preventScroll: true }); });
 list(); setCount(1);
 if (keep.get('arabwatch-on') === '1') run(true);
 
