@@ -60,6 +60,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .still { max-width: calc(100% - 24px); text-align: center; font-weight: 600; line-height: 1.5; font-size: clamp(1rem, 2.2vw, 1.375rem); }
 .screens[data-n='1'] .still { font-size: clamp(1.5rem, 3.4vw, 2.5rem); margin-bottom: 14%; }
 .empty { color: var(--soft); font-weight: 400; font-size: 1rem; }
+.screens .lost { font-size: 1rem; font-weight: 400; margin: 0; }
+.lost p { color: var(--soft); }
+.lost a { display: inline-flex; align-items: center; min-height: 40px; }
 .cap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 2px 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
 .cap b { color: var(--ink); font-weight: 600; margin-inline-end: 6px; }
 .cap span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -283,25 +286,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 <script>
 'use strict';
-// "id" is the number of the channel on YouTube, so a screen follows the channel and not one stream of it.
-// When a station starts its stream again, the new one plays here by itself.
+// "id" is the number of the live stream on YouTube and "at" is the name of the channel there. A station that starts its stream again
+// gets a new number: the screen then says so and opens the channel's own page, and the number is changed here.
 const CHANNELS = [
-  { name: 'الجزيرة', from: 'قطر', group: 'أخبار', id: 'UCfiwzLy-8yKzIbsmZTzxDgw' },
-  { name: 'العربية', from: 'السعودية', group: 'أخبار', id: 'UCahpxixMCwoANAftn6IxkTg' },
-  { name: 'الحدث', from: 'السعودية', group: 'أخبار', id: 'UCrj5BGAhtWxDfqbza9T9hqA' },
-  { name: 'سكاي نيوز عربية', from: 'الإمارات', group: 'أخبار', id: 'UCIJXOvggjKtCagMfxvcCzAA' },
-  { name: 'الشرق للأخبار', from: 'السعودية', group: 'أخبار', id: 'UCRJUVYt9gjg8MnlGacySUdg' },
-  { name: 'العربي أخبار', from: 'قطر', group: 'أخبار', id: 'UC65i3Fyq91uiUkIS0i5GLNQ' },
-  { name: 'القاهرة الإخبارية', from: 'مصر', group: 'أخبار', id: 'UCktyejXTxWaKfrgp1Oq7CMQ' },
-  { name: 'قناة المملكة', from: 'الأردن', group: 'أخبار', id: 'UC0jiFAzTgl17k7awGbuoYew' },
-  { name: 'BBC عربي', from: 'بريطانيا', group: 'أخبار', id: 'UCelk6aHijZq-GJBBB9YpReA' },
-  { name: 'فرنسا 24', from: 'فرنسا', group: 'أخبار', id: 'UCdTyuXgmJkG_O8_75eqej-w' },
-  { name: 'DW عربية', from: 'ألمانيا', group: 'أخبار', id: 'UC30ditU5JI16o5NbFsHde_Q' },
-  { name: 'الجزيرة مباشر', from: 'قطر', group: 'أخبار', id: 'UCCv1Pd24oPErw5S7zJWltnQ' },
-  { name: 'الإخبارية', from: 'السعودية', group: 'الخليج العربي', id: 'UCV01ajGl6nt09h40iDoHDNg' },
-  { name: 'القرآن الكريم', from: 'مكة المكرمة', group: 'الخليج العربي', id: 'UCos52azQNBgW63_9uDJoPDA' },
-  { name: 'السنة النبوية', from: 'المدينة المنورة', group: 'الخليج العربي', id: 'UCROKYPep-UuODNwyipe6JMw' },
-  { name: 'تلفزيون قطر', from: 'قطر', group: 'الخليج العربي', id: 'UC2EJXBsWR_5BTCy6R4kIO3A' },
+  { name: 'الجزيرة', from: 'قطر', group: 'أخبار', id: 'bNyUyrR0PHo', at: 'aljazeera' },
+  { name: 'العربية', from: 'السعودية', group: 'أخبار', id: 'n7eQejkXbnM', at: 'AlArabiya' },
+  { name: 'الحدث', from: 'السعودية', group: 'أخبار', id: 'au8t81S0tag', at: 'AlHadath' },
+  { name: 'سكاي نيوز عربية', from: 'الإمارات', group: 'أخبار', id: 'ppgTP8xQQsM', at: 'SkyNewsArabia' },
+  { name: 'العربي أخبار', from: 'قطر', group: 'أخبار', id: 'e2RgSa1Wt5o', at: 'AlarabyTv_News' },
+  { name: 'القاهرة الإخبارية', from: 'مصر', group: 'أخبار', id: 'AzJ2LvNa1Zs', at: 'AlQaheranewstv' },
+  { name: 'BBC عربي', from: 'بريطانيا', group: 'أخبار', id: 'O1pGmVtj2Y8', at: 'bbcnewsarabic' },
+  { name: 'فرنسا 24', from: 'فرنسا', group: 'أخبار', id: '93g513Uth98', at: 'France24_ar' },
+  { name: 'DW عربية', from: 'ألمانيا', group: 'أخبار', id: 'AGkp2AL8e7o', at: 'dwarabic' },
+  { name: 'الجزيرة مباشر', from: 'قطر', group: 'أخبار', id: 'N8xxOD0nT1Y', at: 'aljazeera' },
+  { name: 'قناة المملكة', from: 'الأردن', group: 'أخبار', id: 'YAQQ1RLfQtY', at: 'AlMamlakaTV' },
+  { name: 'الإخبارية', from: 'السعودية', group: 'الخليج العربي', id: 'QrCKDSutllU', at: 'SaudiNewsTV' },
+  { name: 'القرآن الكريم', from: 'مكة المكرمة', group: 'الخليج العربي', id: 'IsJTAdC3-Jw', at: 'SaudiQuranTv' },
+  { name: 'السنة النبوية', from: 'المدينة المنورة', group: 'الخليج العربي', id: 'lsOqkXH9reI', at: 'SaudiSunnahTv' },
+  { name: 'تلفزيون قطر', from: 'قطر', group: 'الخليج العربي', id: 'uuV5y63SY_s', at: 'QatarTelevision' },
+  { name: 'الشرق بلومبرغ', from: 'السعودية', group: 'اقتصاد', id: 'f6VpkfV7m4Y', at: 'AsharqNews' },
+  { name: 'CNBC عربية', from: 'الإمارات', group: 'اقتصاد', id: 'OLbqCS3OrPM', at: 'cnbcarabiaTV' },
+  { name: 'TRT عربي', from: 'تركيا', group: 'أخبار', id: 'CV6FVB9jk1I', at: 'TRTArabi' },
 ];
 
 // Kuwait's own channels are not on YouTube. The Ministry of Information streams them on its platform, 51, and they open there.
@@ -348,15 +353,31 @@ const chosen = () => {
   return mine.length ? mine : all;
 };
 
+const PLAYER = 'https://www.youtube.com';
+const page = (c) => `${PLAYER}/@${c.at}/live`;
+
+// The player says so when a stream is over or its owner does not let it play here. The screen then says it in Arabic and opens the channel.
+addEventListener('message', (e) => {
+  if (e.origin !== PLAYER) return;
+  let m; try { m = JSON.parse(e.data); } catch { return; }
+  if (m?.event !== 'onError' && !m?.info?.videoData?.errorCode) return;
+  const slot = slots.find((s) => s.cell.querySelector('iframe')?.contentWindow === e.source);
+  if (slot) slot.cell.querySelector('.pic').replaceChildren(make('div', { class: 'still lost' }, make('p', null, 'هذا البث متوقف أو لا يعرض خارج YouTube'), out(page(CHANNELS[slot.ch]), 'افتح القناة هناك')));
+});
+
 function draw(slot) {
   const c = slot.ch === null ? null : CHANNELS[slot.ch];
   const pic = make('div', { class: 'pic' });
   if (!c) pic.append(make('p', { class: 'still empty' }, 'اختر قناة من الدليل'));
   else if (!running) pic.append(make('p', { class: 'still' }, c.name));
-  else pic.append(make('iframe', { src: `https://www.youtube.com/embed/live_stream?channel=${c.id}&autoplay=1&mute=1&rel=0&playsinline=1`, title: `بث ${c.name}`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin' }));
+  else {
+    const f = make('iframe', { src: `${PLAYER}/embed/${c.id}?enablejsapi=1&origin=${encodeURIComponent(location.origin)}&autoplay=1&mute=1&rel=0&playsinline=1`, title: `بث ${c.name}`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin' });
+    f.addEventListener('load', () => { for (const m of [{ event: 'listening' }, { event: 'command', func: 'addEventListener', args: ['onError'] }]) f.contentWindow?.postMessage(JSON.stringify({ id: 1, channel: 'widget', ...m }), PLAYER); });
+    pic.append(f);
+  }
   const cap = make('div', { class: 'cap' });
   if (c) {
-    const there = out(`https://www.youtube.com/channel/${c.id}/live`, 'افتحها في YouTube');
+    const there = out(page(c), 'افتحها في YouTube');
     cap.append(make('span', null, ...(running ? [make('b', null, c.name), ' '] : []), make('i', { style: 'font-style:normal' }, c.from)), there);
   }
   slot.cell.replaceChildren(pic, cap);
