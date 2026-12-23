@@ -13,7 +13,7 @@ The page is in Arabic, and it is for anyone who follows more than one Arabic cha
 ## What is on it
 
 - **The screens**: 1, 2, 4, 6 or 9 channels together, played from YouTube without sound until you turn it on. Nothing is asked of YouTube before you press the start button, and the page remembers that you did.
-- **The guide**: 29 channels in seven groups, for news, Kuwait, Saudi Arabia, the UAE, the rest of the Arabian Gulf, Egypt and sport. Choosing a group fills the screens with it, and pressing a channel puts it on or takes it off.
+- **The guide**: news channels, channels of the Arabian Gulf and business channels, all with a live stream on YouTube. Choosing a group fills the screens with it, and pressing a channel puts it on or takes it off. Kuwait's own channels are not on YouTube, so they open on [51](https://51.com.kw/), the platform of the Ministry of Information.
 - **The news**: headlines from Al Jazeera, BBC Arabic and France 24, newest first. Each one opens on its own site.
 - **The day**: the weather in Kuwait, what one Kuwaiti dinar is worth in eight currencies, and the time in eight cities.
 - **A map** of the region and links to fifteen other newspapers and news sites.
@@ -33,10 +33,10 @@ python3 -m http.server 8000     # http://localhost:8000
 The channels are the `CHANNELS` list in `docs/index.html`, one line for each:
 
 ```js
-{ name: 'تلفزيون الكويت', from: 'الكويت', group: 'الكويت', id: 'b3XwOlbEVBU' },
+{ name: 'تلفزيون قطر', from: 'قطر', group: 'الخليج العربي', id: 'uuV5y63SY_s', at: 'QatarTelevision' },
 ```
 
-`id` is the last part of the address of the live stream on YouTube. A station that restarts its stream gets a new one, and the old one stops playing. The link under a screen searches YouTube for the channel, which is the quickest way to find the new number. It is hidden when six or nine channels are shown, so that their names fit. `FEEDS` holds the three news feeds in the same way.
+`id` is the last part of the address of the live stream on YouTube, and `at` is the name of the channel there. A station that restarts its stream gets a new `id`. The screen then says that the stream has stopped and opens the channel's own page, where the new number is in the address of the live stream. `FEEDS` holds the three news feeds in the same way.
 
 ## Where the data comes from
 
@@ -67,7 +67,7 @@ ArabWatch is the work of [Ali AlEnezi](https://3li.info), a senior security arch
 
 يبدأ كل بث بلا صوت، ولا تطلب الصفحة من YouTube شيئا قبل أن تضغط «شغل البث»، وكل ما في الفيلم من قنوات وصور وعناوين وأسعار مخترع.
 
-إذا أعادت قناة تشغيل بثها أخذت رقما جديدا في YouTube، فيبدل رقمها في سطر واحد من `docs/index.html` وتبقى بقية القنوات كما هي.
+إذا أعادت قناة تشغيل بثها أخذت رقما جديدا في YouTube، فتقول شاشتها إن البث متوقف وتفتح صفحة القناة هناك إلى أن يبدل سطرها في `docs/index.html` بالرقم الجديد، أما قنوات الكويت فتفتح في [منصة 51](https://51.com.kw/) التابعة لوزارة الإعلام.
 
 &rlm;ArabWatch من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت ومؤلف [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 

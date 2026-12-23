@@ -60,7 +60,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .still { max-width: calc(100% - 24px); text-align: center; font-weight: 600; line-height: 1.5; font-size: clamp(1rem, 2.2vw, 1.375rem); }
 .screens[data-n='1'] .still { font-size: clamp(1.5rem, 3.4vw, 2.5rem); margin-bottom: 14%; }
 .empty { color: var(--soft); font-weight: 400; font-size: 1rem; }
-.screens .lost { font-size: 1rem; font-weight: 400; margin: 0; }
+.screens[data-n] .lost { font-size: 1rem; font-weight: 400; margin: 0; }
 .lost p { color: var(--soft); }
 .lost a { display: inline-flex; align-items: center; min-height: 40px; }
 .cap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 2px 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
@@ -306,7 +306,6 @@ const CHANNELS = [
   { name: 'تلفزيون قطر', from: 'قطر', group: 'الخليج العربي', id: 'uuV5y63SY_s', at: 'QatarTelevision' },
   { name: 'الشرق بلومبرغ', from: 'السعودية', group: 'اقتصاد', id: 'f6VpkfV7m4Y', at: 'AsharqNews' },
   { name: 'CNBC عربية', from: 'الإمارات', group: 'اقتصاد', id: 'OLbqCS3OrPM', at: 'cnbcarabiaTV' },
-  { name: 'TRT عربي', from: 'تركيا', group: 'أخبار', id: 'CV6FVB9jk1I', at: 'TRTArabi' },
 ];
 
 // Kuwait's own channels are not on YouTube. The Ministry of Information streams them on its platform, 51, and they open there.
